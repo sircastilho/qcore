@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.codex-attachments/
+*.docx
+/results/*
+!/results/task_08B/
+/results/task_08B/*
+!/results/task_08B/display.png
+/figures/
+/reports/
+/notebooks/
+# Local research scripts and manuscript-specific tests
+/benchmarks/*09.py
+/benchmarks/*08[dDeE]*
+/benchmarks/task_07[B-D]*
+/benchmarks/task_07_archive.py
+/benchmarks/task_07_local.py
+/tests/test_natchem08d.py
+/tests/test_reconstruct08e.py
+/tests/test_revision09.py
+!/results/task_01_history.json

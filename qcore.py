@@ -2,13 +2,23 @@
 from __future__ import annotations
 
 import os
+import json
 import math
 import logging
 import typing as t
 import threading
 import time
+from qcore_io import (VIEWER_OBJECT, b_statistics, export_cif, export_grid_memberships, export_pdb, identity_json,
+                      load_pymol_model, viewer_selection, write_identity_sidecar)
+
+from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime
+
+from qcore_spatial import (
+    Grid, buscar_aminoacidos_no_grid, calcular_grids, partition_atoms,
+    summarize_selections, validate_coordinates,
+)
 
 APP_NAME = "Q-Core"
 APP_VERSION = "0.1.0"
@@ -38,9 +48,9 @@ except Exception as e:
     raise ModuleNotFoundError("SciPy não encontrado. Instale com: python -m pip install scipy") from e
 
 try:
-    from Bio.PDB.PDBParser import PDBParser
-    from Bio.PDB.MMCIFParser import MMCIFParser
-    from Bio.PDB.Structure import Structure
+    from qcore_identity import (
+        ParsedStructure as Structure, atom_key, read_structure, residue_key, selected_rows,
+    )
 except Exception as e:
     raise ModuleNotFoundError("Biopython não encontrado. Instale com: python -m pip install biopython") from e
 
@@ -57,6 +67,7 @@ _pymol_grid_thread: t.Optional[threading.Thread] = None
 _pymol_click_stop: t.Optional[threading.Event] = None
 _pymol_last_pick: t.Optional[str] = None
 _pymol_last_grid_sel: t.Optional[str] = None
+_viewer_atoms_by_id = {}
 _grid_atom_index: dict[int, set[str]] = {}
 _grid_bounds: dict[str, "Grid"] = {}
 _grid_phys_stats: dict[str, dict[str, t.Union[float, str]]] = {}
@@ -140,6 +151,7 @@ TEXTS: dict[str, dict[str, str]] = {
               "17 - Alternar modo de clique (resumo/detalhado)\n"
               "18 - Caminho de tunelamento (A->B)\n"
               "19 - Sair\n"
+              "20 - Metal centers and coordination environments\n"
               "Escolha uma opção e pressione Enter: ",
         'en': "\nMain Menu:\n"
               "1  - Search atoms by criterion\n"
@@ -161,6 +173,7 @@ TEXTS: dict[str, dict[str, str]] = {
               "17 - Toggle click mode (summary/detailed)\n"
               "18 - Tunneling path (A->B)\n"
               "19 - Exit\n"
+              "20 - Metal centers and coordination environments\n"
               "Choose an option and press Enter: "
     },
     'language_choice': {'pt': "Selecione o idioma:", 'en': "Select the language:"},
@@ -292,8 +305,8 @@ TEXTS: dict[str, dict[str, str]] = {
     'click_mode_now': {'pt': "Modo de clique atual: {modo}", 'en': "Current click mode: {mode}"},
     'mode_summary': {'pt': "resumo", 'en': "summary"},
     'mode_detailed': {'pt': "detalhado", 'en': "detailed"},
-    'tunnel_prompt_start': {'pt': "Ponto A (cadeia,residuo,atomo ex: A,50,CA): ", 'en': "Point A (chain,residue,atom e.g., A,50,CA): "},
-    'tunnel_prompt_end': {'pt': "Ponto B (cadeia,residuo,atomo ex: A,120,CA): ", 'en': "Point B (chain,residue,atom e.g., A,120,CA): "},
+    'tunnel_prompt_start': {'pt': "Ponto A (cadeia,residuo,atomo ex: A,50,CA): ", 'en': "Point A (chain,residue,atom e.g., A,50,CA or #source-row): "},
+    'tunnel_prompt_end': {'pt': "Ponto B (cadeia,residuo,atomo ex: A,120,CA): ", 'en': "Point B (chain,residue,atom e.g., A,120,CA or #source-row): "},
     'tunnel_not_found': {'pt': "Não foi possível encontrar ambos os pontos.", 'en': "Could not find both points."},
     'tunnel_path_found': {'pt': "Caminho (passos={steps}, peso={weight:.2f}):", 'en': "Path (steps={steps}, weight={weight:.2f}):"},
     'tunnel_no_path': {'pt': "Nenhum caminho encontrado dentro do cutoff.", 'en': "No path found within cutoff."},
@@ -343,9 +356,16 @@ def translate(key: str) -> str:
     return d.get(language, d.get("pt", ""))
 
 class Atomo:
+    _identity_fields = (
+        "source_id", "source_metadata", "source_serial", "source_row", "source_model",
+        "author_chain", "label_chain", "author_sequence", "label_sequence",
+        "author_component", "label_component", "author_atom", "label_atom",
+        "component_class", "polymer", "deposited_b_factor", "conformer_provenance", "cif_identifiers",
+    )
     __slots__ = (
         "id", "nome", "residuo", "cadeia", "sequencia", "icode", "altloc",
-        "x", "y", "z", "b_factor", "ocupacao", "tipo_atomo", "hetflag", "modelo"
+        "x", "y", "z", "b_factor", "ocupacao", "tipo_atomo", "deposited_element", "input_xyz", "pose_history", "hetflag", "modelo",
+        *_identity_fields,
     )
 
     def __init__(
@@ -358,13 +378,14 @@ class Atomo:
         x: float,
         y: float,
         z: float,
-        b_factor: float,
+        b_factor: float | None,
         tipo_atomo: str,
         icode: str = "",
         altloc: str = "",
-        ocupacao: float = 1.0,
+        ocupacao: float | None = 1.0,
         hetflag: str = " ",
         modelo: int = 0,
+        **identity,
     ):
         self.id = int(id)
         self.nome = str(nome)
@@ -376,11 +397,30 @@ class Atomo:
         self.x = float(x)
         self.y = float(y)
         self.z = float(z)
-        self.b_factor = float(b_factor)
-        self.ocupacao = float(ocupacao)
+        self.input_xyz = (self.x, self.y, self.z)
+        self.pose_history = ()
+        self.b_factor = float(b_factor) if b_factor is not None else None
+        self.ocupacao = float(ocupacao) if ocupacao is not None else None
         self.tipo_atomo = str(tipo_atomo)
+        self.deposited_element = self.tipo_atomo
         self.hetflag = str(hetflag)
         self.modelo = int(modelo)
+        unknown_fields = identity.keys() - set(self._identity_fields)
+        if unknown_fields:
+            raise TypeError(f"Unknown atom metadata: {sorted(unknown_fields)}")
+        for field in self._identity_fields:
+            setattr(self, field, identity.get(field))
+        self.source_id = self.source_id or ""
+        if self.source_row is None and self.source_serial is None:
+            self.source_serial = str(self.id)
+
+    @property
+    def residue_key(self):
+        return residue_key(self)
+
+    @property
+    def atom_key(self):
+        return atom_key(self)
 
     def distancia_ate(self, outro: "Atomo") -> float:
         dx, dy, dz = self.x - outro.x, self.y - outro.y, self.z - outro.z
@@ -486,11 +526,10 @@ def _is_protein_residue(resn: str) -> bool:
     r = (resn or "").strip().upper()
     return (r in AMINOACID_CODES_EN) or (r in AMINOACID_CODES_PT)
 
-def _group_atoms_by_residue(atoms: t.List[Atomo]) -> dict[tuple[str, str, int, str], t.List[Atomo]]:
-    groups: dict[tuple[str, str, int, str], t.List[Atomo]] = {}
-    for a in atoms:
-        key = (a.residuo, a.cadeia, a.sequencia, a.icode)
-        groups.setdefault(key, []).append(a)
+def _group_atoms_by_residue(atoms: t.List[Atomo]) -> dict:
+    groups = {}
+    for atom in atoms:
+        groups.setdefault(residue_key(atom), []).append(atom)
     return groups
 
 def _centroid(res_atoms: t.List[Atomo]) -> tuple[float, float, float]:
@@ -501,16 +540,21 @@ def _centroid(res_atoms: t.List[Atomo]) -> tuple[float, float, float]:
     return (xs / n, ys / n, zs / n)
 
 def _grid_classification_counts(atoms: MatrizPDB) -> dict[str, int]:
-    counts = {"protein": 0, "ligand": 0, "water": 0, "ion": 0}
+    counts = {"protein": 0, "other_polymer": 0, "ligand": 0, "water": 0, "ion": 0}
     for a in atoms:
         resn = (a.residuo or "").strip().upper()
         elem = _infer_element(a.nome, a.tipo_atomo).upper()
-        if resn in WATER_RESN:
+        component_class = a.component_class
+        if component_class == "water" or (component_class is None and resn in WATER_RESN):
             counts["water"] += 1
-        elif elem in METAL_ELEMENTS:
+        elif component_class == "metal_ion" or (component_class is None and elem in METAL_ELEMENTS):
             counts["ion"] += 1
-        elif _is_protein_residue(resn):
+        elif component_class == "standard_amino_acid" or (component_class == "modified_amino_acid" and a.polymer) or (
+            component_class is None and _is_protein_residue(resn)
+        ):
             counts["protein"] += 1
+        elif component_class == "nonstandard_polymer":
+            counts["other_polymer"] += 1
         else:
             counts["ligand"] += 1
     return counts
@@ -544,103 +588,28 @@ def salvar_arquivo(pdb_code: str, content: str, formato: str) -> None:
     except IOError as e:
         logger.error(f"{translate('error_saving_file')}: {e}")
 
-def ler_estrutura_pdb(pdb_content: str, formato: str, pdb_code: str) -> t.Optional[Structure]:
-    from io import StringIO
+def ler_estrutura_pdb(pdb_content: str, formato: str, pdb_code: str, *, origin=None) -> t.Optional[Structure]:
     try:
-        if formato == "pdb":
-            parser = PDBParser(QUIET=True)
-            estrutura = parser.get_structure(pdb_code, StringIO(pdb_content))
-        elif formato == "cif":
-            parser = MMCIFParser(QUIET=True)
-            estrutura = parser.get_structure(pdb_code, StringIO(pdb_content))
-        else:
-            logger.error(f"{translate('unknown_format')}: {formato}")
-            return None
-        return estrutura
-    except Exception as e:
-        logger.error(f"{translate('error_parsing_file')} {formato.upper()}: {e}")
+        return read_structure(pdb_content, formato, pdb_code, origin)
+    except (ValueError, KeyError, TypeError, IndexError) as error:
+        logger.error(f"{translate('error_parsing_file')} {formato.upper()}: {error}")
         return None
 
-def converter_estrutura_para_atomos(estrutura: Structure) -> MatrizPDB:
-    matriz_pdb: MatrizPDB = []
-    serial_fallback = 1
 
-    for model in estrutura:
-        for chain in model:
-            for residue in chain:
-                for atom in residue:
-                    try:
-                        serial = getattr(atom, "serial_number", None)
-                        if serial is None:
-                            serial = serial_fallback
-                            serial_fallback += 1
+def converter_estrutura_para_atomos(
+    estrutura: Structure, model_id: int | None = None,
+    altloc: str | t.Mapping[int, str] | None = None,
+) -> MatrizPDB:
+    """Expose one selected model and coherent residue conformers as atoms."""
+    atoms = []
+    for fields in selected_rows(estrutura, model_id, altloc):
+        deposited_element = fields["tipo_atomo"]
+        if not fields["tipo_atomo"]:
+            fields["tipo_atomo"] = _infer_element(fields["nome"], "")
+        atoms.append(Atomo(**fields))
+        atoms[-1].deposited_element = deposited_element
+    return atoms
 
-                        element = ""
-                        if getattr(atom, "element", None):
-                            element = str(atom.element).strip()
-
-                        if not element:
-                            element = _infer_element(atom.get_name(), "")
-
-                        rid = residue.get_id() if residue.get_id() else None
-                        res_id = rid[1] if rid else None
-                        hetflag = rid[0] if rid else " "
-                        icode = rid[2] if rid else ""
-
-                        altloc = ""
-                        try:
-                            altloc = str(atom.get_altloc() or "").strip()
-                        except Exception:
-                            altloc = ""
-
-                        x, y, z = atom.get_coord()
-
-                        b = 0.0
-                        try:
-                            b_raw = atom.get_bfactor()
-                            b = float(b_raw) if b_raw is not None else 0.0
-                        except Exception:
-                            b = 0.0
-
-                        occ = 1.0
-                        try:
-                            occ_raw = atom.get_occupancy()
-                            occ = float(occ_raw) if occ_raw is not None else 1.0
-                        except Exception:
-                            occ = 1.0
-
-                        try:
-                            seq = int(res_id) if res_id is not None else -1
-                        except Exception:
-                            seq = -1
-
-                        model_id = 0
-                        try:
-                            model_id = int(getattr(model, "id", 0))
-                        except Exception:
-                            model_id = 0
-
-                        matriz_pdb.append(
-                            Atomo(
-                                id=int(serial),
-                                nome=atom.get_name(),
-                                residuo=residue.get_resname(),
-                                cadeia=chain.get_id(),
-                                sequencia=seq,
-                                x=float(x), y=float(y), z=float(z),
-                                b_factor=float(b),
-                                tipo_atomo=str(element),
-                                icode=str(icode).strip(),
-                                altloc=str(altloc).strip(),
-                                ocupacao=float(occ),
-                                hetflag=str(hetflag),
-                                modelo=model_id,
-                            )
-                        )
-                    except Exception as e:
-                        logger.error(f"{translate('error_converting_atom')}: {e}")
-
-    return matriz_pdb
 
 def carregar_arquivo_local(path: str) -> t.Optional[tuple[str, str, str]]:
     if not os.path.isfile(path):
@@ -649,7 +618,7 @@ def carregar_arquivo_local(path: str) -> t.Optional[tuple[str, str, str]]:
 
     _, ext = os.path.splitext(path)
     ext = ext.lower().lstrip(".")
-    if ext not in ("pdb", "cif"):
+    if ext not in ("pdb", "cif", "mmcif"):
         print(translate("unsupported_file_ext"))
         return None
 
@@ -674,7 +643,7 @@ def selecionar_arquivo_local_gui() -> t.Optional[str]:
         path = filedialog.askopenfilename(
             title="Select PDB/CIF file",
             filetypes=[
-                ("PDB/CIF", "*.pdb *.cif"),
+                ("PDB/CIF", "*.pdb *.cif *.mmcif"),
                 ("PDB", "*.pdb"),
                 ("CIF", "*.cif"),
                 ("All files", "*.*"),
@@ -711,17 +680,11 @@ def ler_cabecalho_de_estrutura(estrutura: Structure) -> t.List[str]:
 
     return header_info
 
-def buscar_ligantes(estrutura: Structure) -> t.List[str]:
-    ligantes: set[str] = set()
-    for model in estrutura:
-        for chain in model:
-            for residue in chain:
-                hetfield = residue.id[0]
-                if str(hetfield).strip() != "":
-                    lig = residue.get_resname()
-                    if lig != "HOH":
-                        ligantes.add(lig)
-    return sorted(ligantes)
+def buscar_ligantes(estrutura: Structure, atoms: MatrizPDB | None = None) -> t.List[str]:
+    selected = converter_estrutura_para_atomos(estrutura) if atoms is None else atoms
+    return sorted({atom.residuo for atom in selected
+                   if atom.hetflag and not atom.polymer and atom.component_class != "water"})
+
 
 def _normalize_choice(s: str) -> str:
     return (s or "").strip().lower()
@@ -767,6 +730,8 @@ def buscar_por_criterio(matriz_pdb: MatrizPDB, criterio: str, valor: t.Union[int
     try:
         fieldmap = FIELD_MAP_EN if language == "en" else FIELD_MAP_PT
         attr = fieldmap.get((criterio or "").lower(), criterio)
+        if attr == "cadeia":
+            return filtrar_por_cadeia(matriz_pdb, str(valor))
         v = str(valor).lower()
         return [a for a in matriz_pdb if str(getattr(a, attr)).lower() == v]
     except AttributeError as e:
@@ -802,6 +767,9 @@ def buscar_por_distancia(
     for i, j in kdtree.query_pairs(distancia_max):
         a1, a2 = matriz_pdb[i], matriz_pdb[j]
 
+        if (a1.source_id, a1.modelo) != (a2.source_id, a2.modelo):
+            continue
+
         if ignore_h:
             if _infer_element(a1.nome, a1.tipo_atomo).upper() == "H":
                 continue
@@ -809,7 +777,7 @@ def buscar_por_distancia(
                 continue
 
         if exclude_same_residue:
-            if (a1.cadeia, a1.residuo, a1.sequencia, a1.icode) == (a2.cadeia, a2.residuo, a2.sequencia, a2.icode):
+            if residue_key(a1) == residue_key(a2):
                 continue
 
         resultados.append((a1, a2, a1.distancia_ate(a2)))
@@ -869,11 +837,29 @@ def buscar_por_intervalo_simultaneo(
         return [], []
 
     if incluir_aminoacidos_completos:
-        keys = {(a.residuo, a.cadeia, a.sequencia, a.icode) for a in resultados}
-        resultados = [a for a in matriz_pdb if (a.residuo, a.cadeia, a.sequencia, a.icode) in keys]
+        keys = {residue_key(a) for a in resultados}
+        resultados = [a for a in matriz_pdb if residue_key(a) in keys]
 
     sequencias_unicas = list({a.sequencia for a in resultados})
     return resultados, sequencias_unicas
+
+def _export_element(atom):
+    if getattr(atom, "source_metadata", None) and not atom.deposited_element:
+        return ""
+    return getattr(atom, "elemento", None) or _infer_element(atom.nome, atom.tipo_atomo)
+
+
+def _open_selected_viewer(atoms):
+    global _viewer_atoms_by_id, _grid_atom_index, _grid_bounds, _grid_phys_stats, _last_grid_dump
+    _grid_atom_index, _grid_bounds, _grid_phys_stats = {}, {}, {}
+    _last_grid_dump = None
+    for name in cmd.get_names("all"):
+        if name.startswith("grid_"):
+            cmd.delete(name)
+    mapping = load_pymol_model(cmd, atoms, _export_element)
+    _viewer_atoms_by_id = {mapping[a.atom_key]: a for a in atoms}
+    return mapping
+
 
 def abrir_pymol_comando(atoms: t.List[Atomo], pdb_code: str) -> None:
     if not pymol_available:
@@ -885,9 +871,8 @@ def abrir_pymol_comando(atoms: t.List[Atomo], pdb_code: str) -> None:
 
     try:
         finish_launching()
-        cmd.fetch(pdb_code)
-        atom_ids = [a.id for a in atoms]
-        selection_str = "id " + "+".join(map(str, atom_ids))
+        mapping = _open_selected_viewer(atoms)
+        selection_str = viewer_selection(atoms, mapping)
         cmd.select("selecionados", selection_str)
         cmd.show("sticks", "selecionados")
         cmd.zoom("selecionados")
@@ -982,7 +967,10 @@ def _format_pick_details(atom: t.Any, coords: t.Optional[tuple[float, float, flo
     )
 
 def _spec_of(a: Atomo) -> str:
-    return f"{a.cadeia},{a.sequencia}{a.icode},{a.nome}"
+    key = residue_key(a)
+    return (f"{key.chain},{key.sequence}{key.insertion},{a.nome} "
+            f"[model={key.model}, component={key.component}, hetero={key.hetero or '-'}, "
+            f"alt={a.altloc or '-'}, row={a.source_row}]")
 
 def _is_grid_selection(name: str) -> bool:
     return name.startswith("grid_") and name.endswith("_sel")
@@ -1009,14 +997,22 @@ def _dump_grid_selection(sel_name: str, max_inline: int = GRID_DUMP_MAX_INLINE, 
             print(f"[PyMOL] Grid {sel_name}: nenhum átomo.")
             return
 
-        # Organizar: ordenar por cadeia/resíduo/átomo
+        for row in data:
+            original = _viewer_atoms_by_id.get(row["id"]) if row["model"] == VIEWER_OBJECT else None
+            if original is not None:
+                row["canonical_identity"] = identity_json(original)
+                row["source_atom_serial"] = original.id
+
+        # Sort presentation rows without changing viewer identity.
         data.sort(key=_grid_sort_key)
         _last_grid_dump = {"sel": sel_name, "data": data}
 
         residues = {}
         elements = {}
         for a in data:
-            res_key = (a.get("chain", ""), a.get("resn", ""), a.get("resi", ""))
+            original = _viewer_atoms_by_id.get(a["id"]) if a["model"] == VIEWER_OBJECT else None
+            res_key = (original.residue_key if original is not None
+                       else (a.get("chain", ""), a.get("resn", ""), a.get("resi", "")))
             residues[res_key] = residues.get(res_key, 0) + 1
             elem = a.get("elem", "?")
             elements[elem] = elements.get(elem, 0) + 1
@@ -1058,14 +1054,16 @@ def _summarize_grid_selection(sel_name: str, max_residues: int = 25) -> None:
         cmd.iterate_state(  # type: ignore[call-arg]
             1,
             sel_name,
-            "out.append({'chain': chain, 'resn': resn, 'resi': resi, 'name': name, 'elem': elem})",
+            "out.append({'chain': chain, 'resn': resn, 'resi': resi, 'name': name, 'elem': elem, 'id': ID, 'model': model})",
             space=space,
         )
 
-        residues: dict[tuple[str, str, str], int] = {}
+        residues: dict[tuple, int] = {}
         elements: dict[str, int] = {}
         for a in data:
-            res_key = (a.get("chain", ""), a.get("resn", ""), a.get("resi", ""))
+            original = _viewer_atoms_by_id.get(a["id"]) if a["model"] == VIEWER_OBJECT else None
+            display = (a.get("chain", ""), a.get("resn", ""), a.get("resi", ""))
+            res_key = (*display, original.residue_key if original is not None else None)
             residues[res_key] = residues.get(res_key, 0) + 1
             elem = a.get("elem", "?")
             elements[elem] = elements.get(elem, 0) + 1
@@ -1074,15 +1072,15 @@ def _summarize_grid_selection(sel_name: str, max_residues: int = 25) -> None:
         base = sel_name[:-4] if sel_name.endswith("_sel") else sel_name
         if base in _grid_bounds:
             g = _grid_bounds[base]
-            vol = max((g.nxmax - g.nxmin) * (g.nymax - g.nymin) * (g.nzmax - g.nzmin), 0.0)
-            print(f"- Bounds: x[{g.nxmin:.3f},{g.nxmax:.3f}] y[{g.nymin:.3f},{g.nymax:.3f}] z[{g.nzmin:.3f},{g.nzmax:.3f}] vol={vol:.3f}")
+            vol = f"{g.volume:.3f}" if g.volume is not None else "unavailable"
+            print(f"- Bounds: x[{g.nxmin:.3f},{g.nxmax:.3f}] y[{g.nymin:.3f},{g.nymax:.3f}] z[{g.nzmin:.3f},{g.nzmax:.3f}] vol={vol}")
         if sel_name in _grid_phys_stats:
             p = _grid_phys_stats.get(sel_name, {})
-            print(f"- vdW: mode={p.get('vdw_mode','?')} occ={p.get('vdw_occupancy_fraction',0.0):.4f} vol={p.get('vdw_volume_A3',0.0):.2f} A3")
+            print(f"- {_physical_summary(p)}")
         print(f"- Atomos: {len(data)} | Residuos: {len(residues)} | Elementos: {', '.join(f'{k}:{v}' for k, v in sorted(elements.items()))}")
         print("- Residuos (amostra):")
         res_list = sorted(residues.items(), key=lambda kv: (kv[0][0], kv[0][2], kv[0][1]))
-        for (chain, resn, resi), count in res_list[:max_residues]:
+        for (chain, resn, resi, _), count in res_list[:max_residues]:
             print(f"  {chain:1s} {resn:3s} {resi:>4s}  atoms={count}")
         if len(res_list) > max_residues:
             print(f"  ... (+{len(res_list) - max_residues} residuos)")
@@ -1172,11 +1170,15 @@ def _pymol_click_monitor(stop_event: threading.Event) -> None:
                     _pymol_last_pick = pick
                     limpar_tela()
                     print(f"[PyMOL] Click: {_format_pick_details(a, coords)}")
+                    picked = cmd.get_model(f"(pk1 and {VIEWER_OBJECT})")
+                    original = _viewer_atoms_by_id.get(picked.atom[0].id) if picked.atom else None
+                    if original is not None:
+                        print(f"Canonical identity: {identity_json(original)}")
                     try:
                         atom_id = int(getattr(a, "id", -1))
                     except Exception:
                         atom_id = -1
-                    if atom_id in _grid_atom_index:
+                    if original is not None and atom_id in _grid_atom_index:
                         grids = sorted(_grid_atom_index.get(atom_id, set()))
                         print(f"[PyMOL] Grid(s) do clique: {', '.join(grids)}")
                         if grids:
@@ -1213,103 +1215,49 @@ def _ensure_pymol_click_monitor() -> None:
         )
         _pymol_grid_thread.start()
 
+def _chain_matches(atom: Atomo, selector: str) -> bool:
+    selector = selector.strip()
+    if selector.startswith("label:"):
+        return selector[6:] == atom.label_chain
+    if selector.startswith("auth:"):
+        return selector[5:] == atom.author_chain
+    return selector == atom.cadeia
+
+
 def filtrar_por_cadeia(matriz_pdb: MatrizPDB, cadeia: str) -> MatrizPDB:
-    c = (cadeia or "").strip()
-    return [a for a in matriz_pdb if a.cadeia == c]
+    """Match a case-sensitive display, author or label chain identifier."""
+    return [atom for atom in matriz_pdb if _chain_matches(atom, cadeia or "")]
 
-class Grid:
-    def __init__(
-        self,
-        i: int,
-        j: int,
-        k: int,
-        nxmin: float,
-        nxmax: float,
-        nymin: float,
-        nymax: float,
-        nzmin: float,
-        nzmax: float,
-        is_last_x: bool,
-        is_last_y: bool,
-        is_last_z: bool,
-    ):
-        self.i, self.j, self.k = int(i), int(j), int(k)
-        self.nxmin, self.nxmax = float(nxmin), float(nxmax)
-        self.nymin, self.nymax = float(nymin), float(nymax)
-        self.nzmin, self.nzmax = float(nzmin), float(nzmax)
-        self.is_last_x = bool(is_last_x)
-        self.is_last_y = bool(is_last_y)
-        self.is_last_z = bool(is_last_z)
-
-    def __repr__(self) -> str:
-        return (
-            f"Grid({self.i}, {self.j}, {self.k}): x({self.nxmin}, {self.nxmax}), "
-            f"y({self.nymin}, {self.nymax}), z({self.nzmin}, {self.nzmax})"
-        )
-
-def calcular_grids(dimensoes: dict[str, tuple[float, float]], nx: int, ny: int, nz: int) -> t.List[Grid]:
-    minx, maxx = dimensoes["x"]
-    miny, maxy = dimensoes["y"]
-    minz, maxz = dimensoes["z"]
-
-    xs = np.linspace(minx, maxx, nx + 1, dtype=float)
-    ys = np.linspace(miny, maxy, ny + 1, dtype=float)
-    zs = np.linspace(minz, maxz, nz + 1, dtype=float)
-
-    grids: t.List[Grid] = []
-    for i in range(nx):
-        gx0, gx1 = float(xs[i]), float(xs[i + 1])
-        for j in range(ny):
-            gy0, gy1 = float(ys[j]), float(ys[j + 1])
-            for k in range(nz):
-                gz0, gz1 = float(zs[k]), float(zs[k + 1])
-                grids.append(
-                    Grid(
-                        i, j, k,
-                        gx0, gx1, gy0, gy1, gz0, gz1,
-                        is_last_x=(i == nx - 1),
-                        is_last_y=(j == ny - 1),
-                        is_last_z=(k == nz - 1),
-                    )
-                )
-    return grids
-
-def buscar_aminoacidos_no_grid(matriz_pdb: MatrizPDB, grid: Grid, incluir_aminoacidos_completos: bool = False) -> tuple[MatrizPDB, t.List[int]]:
-    eps = 1e-9
-
-    def _in_range(v: float, vmin: float, vmax: float, inclusive_max: bool) -> bool:
-        if inclusive_max:
-            return (vmin - eps) <= v <= (vmax + eps)
-        return (vmin - eps) <= v < (vmax - eps)
-
-    resultados = [
-        a for a in matriz_pdb
-        if _in_range(a.x, grid.nxmin, grid.nxmax, grid.is_last_x)
-        and _in_range(a.y, grid.nymin, grid.nymax, grid.is_last_y)
-        and _in_range(a.z, grid.nzmin, grid.nzmax, grid.is_last_z)
+def _physical_summary(stats):
+    volume = stats.get("vdw_volume_A3")
+    occupancy = stats.get("vdw_occupancy_fraction")
+    additive_ratio = stats.get("vdw_additive_volume_to_cell_ratio")
+    parts = [
+        f"Legacy sampled vdW volume: {volume:.2f} A3" if volume is not None else "vdW volume: unavailable",
+        f"vdW mode: {stats.get('vdw_mode', '?')}",
     ]
+    if stats.get("vdw_mode") == "sum":
+        parts.append(
+            f"Additive volume / geometric volume: {additive_ratio:.4f}"
+            if additive_ratio is not None else "Additive volume / geometric volume: unavailable"
+        )
+    else:
+        parts.append(
+            f"Legacy sampled union occupancy estimate: {occupancy:.4f}"
+            if occupancy is not None else "Sampled union occupancy: unavailable"
+        )
+    return " | ".join(parts)
 
-    if not resultados:
-        return [], []
-
-    if incluir_aminoacidos_completos:
-        keys = {(a.residuo, a.cadeia, a.sequencia, a.icode) for a in resultados}
-        resultados = [a for a in matriz_pdb if (a.residuo, a.cadeia, a.sequencia, a.icode) in keys]
-
-    seqs = list({a.sequencia for a in resultados})
-    return resultados, seqs
 
 def _grid_summary(atoms: MatrizPDB, detailed: bool = False, phys: t.Optional[dict[str, t.Union[str, float]]] = None) -> str:
     if not atoms:
         return translate("grid_not_found")
 
-    residues = {(a.residuo, a.sequencia, a.cadeia, a.icode) for a in atoms}
-    chains = {a.cadeia for a in atoms}
+    residues = {residue_key(a) for a in atoms}
+    chains = {(r.source, r.model, r.chain, r.author_chain, r.label_chain) for r in residues}
     counts = _grid_classification_counts(atoms)
 
-    b_vals = [a.b_factor for a in atoms]
-    b_mean = float(np.mean(b_vals)) if b_vals else 0.0
-    b_std = float(np.std(b_vals)) if b_vals else 0.0
+    b_mean, b_std, b_count = b_statistics(atoms)
     altlocs = len({a.altloc for a in atoms if a.altloc})
     models = len({a.modelo for a in atoms})
 
@@ -1323,25 +1271,24 @@ def _grid_summary(atoms: MatrizPDB, detailed: bool = False, phys: t.Optional[dic
         f"Residues: {len(residues)}",
         f"Chains: {len(chains)}",
         f"Protein: {counts['protein']}",
+        f"Other polymer: {counts['other_polymer']}",
         f"Ligand: {counts['ligand']}",
         f"Water: {counts['water']}",
         f"Ion: {counts['ion']}",
-        f"B-factor mean: {b_mean:.2f}",
-        f"B-factor std: {b_std:.2f}",
+        f"B-factor reported: {b_count}/{len(atoms)}",
+        f"B-factor mean: {b_mean:.2f}" if b_count else "B-factor mean: unavailable",
+        f"B-factor std: {b_std:.2f}" if b_count else "B-factor std: unavailable",
         f"AltLocs: {altlocs}",
         f"Models: {models}",
     ]
 
     if phys:
-        parts.append(f"vdW volume: {phys.get('vdw_volume_A3', 0.0):.2f} A3")
-        parts.append(f"vdW occupancy: {phys.get('vdw_occupancy_fraction', 0.0):.4f}")
-        if "vdw_mode" in phys:
-            parts.append(f"vdW mode: {phys.get('vdw_mode')}")
+        parts.append(_physical_summary(phys))
 
     if detailed:
         top_elems = ", ".join(f"{k}:{v}" for k, v in sorted(elems.items()))
-        res_list = sorted(residues, key=lambda x: (x[2], x[1], x[0], x[3]))
-        sample = "; ".join([f"{r[0]}{r[1]}{r[3]}:{r[2]}" for r in res_list[:20]])
+        res_list = sorted(residues, key=lambda r: (r.model, r.chain, r.sequence, r.component, r.insertion))
+        sample = "; ".join(f"{r.component}{r.sequence}{r.insertion}:{r.chain}" for r in res_list[:20])
         parts.append(f"Elements: {top_elems}")
         parts.append(f"Residues(sample): {sample}{' ...' if len(res_list) > 20 else ''}")
 
@@ -1373,24 +1320,48 @@ def _compute_physical_grid_stats(
     nz: int,
     voxel: float,
     mode: str = "union",
-) -> dict[tuple[int, int, int], dict[str, t.Union[str, float]]]:
+) -> dict[tuple[int, int, int], dict[str, t.Union[str, float, None]]]:
+    # The positive-volume sampler is the legacy algorithm pending scientific review.
+    if any(isinstance(n, bool) or not isinstance(n, (int, np.integer)) or n < 1 for n in (nx, ny, nz)):
+        raise ValueError("Subdivision counts must be positive integers.")
+    if not math.isfinite(voxel) or voxel <= 0:
+        raise ValueError("Voxel spacing must be positive and finite.")
+    validate_coordinates(atoms)
     minx, maxx = dims["x"]
     miny, maxy = dims["y"]
     minz, maxz = dims["z"]
+    if any(not math.isfinite(lower) or not math.isfinite(upper) or lower > upper
+           for lower, upper in (dims["x"], dims["y"], dims["z"])):
+        raise ValueError("Physical sampling requires finite ordered bounds.")
 
-    dx = (maxx - minx) / nx if nx > 0 else 1.0
-    dy = (maxy - miny) / ny if ny > 0 else 1.0
-    dz = (maxz - minz) / nz if nz > 0 else 1.0
+    mode = "sum" if (mode or "").strip().lower() == "sum" else "union"
+    dx = (maxx - minx) / nx
+    dy = (maxy - miny) / ny
+    dz = (maxz - minz) / nz
+    if dx == 0 or dy == 0 or dz == 0:
+        return {
+            (i, j, k): {
+                "vdw_voxels": None,
+                "vdw_volume_A3": None,
+                "vdw_occupancy_fraction": None,
+                "vdw_additive_volume_to_cell_ratio": None,
+                "vdw_mode": mode,
+            }
+            for i in range(nx) for j in range(ny) for k in range(nz)
+        }
+    grid_vol = dx * dy * dz
+    if not math.isfinite(grid_vol) or grid_vol == 0:
+        raise ValueError("Legacy physical sampling requires a representable positive cell volume.")
 
     nxv = max(int(math.ceil((maxx - minx) / voxel)), 1)
     nyv = max(int(math.ceil((maxy - miny) / voxel)), 1)
     nzv = max(int(math.ceil((maxz - minz) / voxel)), 1)
     voxel_vol = voxel ** 3
+    if not math.isfinite(voxel_vol) or voxel_vol == 0:
+        raise ValueError("Legacy physical sampling requires a representable positive voxel volume.")
 
     grid_counts: dict[tuple[int, int, int], int] = {}
     seen: set[int] = set()
-    mode = (mode or "union").strip().lower()
-
     for a in atoms:
         elem = _infer_element(a.nome, a.tipo_atomo)
         r = _vdw_radius(elem)
@@ -1430,17 +1401,18 @@ def _compute_physical_grid_stats(
                     key = (gi, gj, gk)
                     grid_counts[key] = grid_counts.get(key, 0) + 1
 
-    stats: dict[tuple[int, int, int], dict[str, t.Union[str, float]]] = {}
+    stats: dict[tuple[int, int, int], dict[str, t.Union[str, float, None]]] = {}
     for i in range(nx):
         for j in range(ny):
             for k in range(nz):
                 count = grid_counts.get((i, j, k), 0)
-                grid_vol = dx * dy * dz
                 occ_vol = count * voxel_vol
+                ratio = _divide_if_available(occ_vol, grid_vol)
                 stats[(i, j, k)] = {
                     "vdw_voxels": float(count),
                     "vdw_volume_A3": float(occ_vol),
-                    "vdw_occupancy_fraction": float(occ_vol / grid_vol) if grid_vol > 0 else 0.0,
+                    "vdw_occupancy_fraction": ratio if mode == "union" else None,
+                    "vdw_additive_volume_to_cell_ratio": ratio if mode == "sum" else None,
                     "vdw_mode": mode,
                 }
     return stats
@@ -1462,7 +1434,7 @@ def _write_xyz_annotated(res_atoms: t.List[Atomo], filepath: str) -> None:
             elem = _infer_element(a.nome, a.tipo_atomo)
             f.write(
                 f"{elem:2s} {a.x: .6f} {a.y: .6f} {a.z: .6f} "
-                f"{a.nome} {a.residuo} {a.cadeia} {a.sequencia:d} {a.b_factor:.2f} {a.id:d}\n"
+                f"{a.nome} {a.residuo} {a.cadeia} {a.sequencia:d} {a.b_factor if a.b_factor is not None else float('nan'):.2f} {a.id:d}\n"
             )
 
 def _write_extxyz(res_atoms: t.List[Atomo], filepath: str) -> None:
@@ -1477,7 +1449,7 @@ def _write_extxyz(res_atoms: t.List[Atomo], filepath: str) -> None:
             elem = _infer_element(a.nome, a.tipo_atomo)
             f.write(
                 f"{elem:2s} {a.x: .6f} {a.y: .6f} {a.z: .6f} "
-                f"{a.nome} {a.residuo} {a.cadeia} {a.sequencia:d} {a.b_factor:.2f} {a.id:d}\n"
+                f"{a.nome} {a.residuo} {a.cadeia} {a.sequencia:d} {a.b_factor if a.b_factor is not None else float('nan'):.2f} {a.id:d}\n"
             )
 
 def export_residues_to_xyz(
@@ -1507,37 +1479,34 @@ def export_residues_to_xyz(
             _write_extxyz(res_atoms, path)
 
     rows: t.List[dict[str, t.Union[str, int]]] = []
-    for (resn, chain, seq, icode), atoms in groups.items():
+    for counter, atoms in enumerate(groups.values(), 1):
+        first = atoms[0]
         atoms_sorted = sorted(atoms, key=lambda a: a.id)
         suffix = {"xyz": "xyz", "annot": "annot.xyz", "annotated": "annot.xyz", "xyz_annot": "annot.xyz"}.get(fmt, "extxyz")
-        icode_tag = f"{icode}" if icode else ""
-        filename = f"{pdb_code}_{chain}_{resn}{seq}{icode_tag}.{suffix}"
-        path = os.path.join(outdir, filename)
+        safe_name = "".join(ch if ch.isascii() and ch.isalnum() else "_" for ch in pdb_code)
+        path = os.path.join(outdir, f"{safe_name}_residue_{counter:06d}.{suffix}")
         _write_residue_file(atoms_sorted, path)
+        sidecar = write_identity_sidecar(path, atoms_sorted)
         rows.append({
-            "PDB": pdb_code,
-            "Residue": resn,
-            "Chain": chain,
-            "Seq": int(seq),
-            "ICode": icode,
-            "Atoms": int(len(atoms_sorted)),
-            "XYZ_File": path,
-            "Stack_File": "",
+            "PDB": pdb_code, "Residue": first.residuo, "Chain": first.cadeia,
+            "Seq": first.sequencia, "ICode": first.icode, "Atoms": len(atoms_sorted),
+            "XYZ_File": path, "Identity_File": str(sidecar), "Stack_File": "",
         })
 
     stack_path = ""
     if make_stack and groups:
-        stack_filename = f"STACK_{pdb_code}.xyz"
+        stack_filename = f"STACK_{safe_name}.xyz"
         stack_path = os.path.join(outdir, stack_filename)
 
-        ordered = sorted(groups.items(), key=lambda kv: (kv[0][1], kv[0][2], kv[0][3], kv[0][0]))
-        total_atoms = sum(len(v) for _, v in ordered)
+        ordered = list(groups.values())
+        total_atoms = sum(map(len, ordered))
 
         lines: t.List[str] = []
         offset_x = 0.0
         spacing = float(spacing) if spacing and spacing > 0 else 5.0
 
-        for (resn, chain, seq, icode), atoms in ordered:
+        stack_atoms, stack_xyz = [], []
+        for atoms in ordered:
             atoms_sorted = sorted(atoms, key=lambda a: a.id)
             cx, cy, cz = _centroid(atoms_sorted)
             for a in atoms_sorted:
@@ -1546,6 +1515,8 @@ def export_residues_to_xyz(
                 y = a.y - cy
                 z = a.z - cz
                 lines.append(f"{elem:2s} {x: .6f} {y: .6f} {z: .6f}\n")
+                stack_atoms.append(a)
+                stack_xyz.append((round(x, 6), round(y, 6), round(z, 6)))
             offset_x += spacing
 
         with open(stack_path, "w", encoding="utf-8") as f:
@@ -1554,10 +1525,13 @@ def export_residues_to_xyz(
             for L in lines:
                 f.write(L)
 
+        write_identity_sidecar(stack_path, stack_atoms, stack_xyz)
         for r in rows:
             r["Stack_File"] = stack_path
 
-    csv_path = os.path.join(outdir, f"{pdb_code}_residue_xyz_index.csv")
+    if not rows:
+        raise ValueError("No selected atoms are available for residue export.")
+    csv_path = os.path.join(outdir, f"{safe_name}_residue_xyz_index.csv")
     pd.DataFrame(rows).sort_values(by=["Chain", "Seq", "Residue"]).to_csv(csv_path, index=False)
     return csv_path
 
@@ -1566,7 +1540,7 @@ def subdividir_estrutura_em_grids(matriz_pdb: MatrizPDB, pdb_code: str) -> None:
     while True:
         esc = _safe_input(translate("analyze_specific_chain")).strip().upper()
         if esc in ["S", "Y", "YES"]:
-            cadeia_sel = _safe_input(translate("enter_chain_identifier")).strip().upper()
+            cadeia_sel = _safe_input(translate("enter_chain_identifier")).strip()
             matriz_pdb_filtrada = filtrar_por_cadeia(matriz_pdb, cadeia_sel)
             if not matriz_pdb_filtrada:
                 print(translate("chain_not_found").format(cadeia=cadeia_sel))
@@ -1585,7 +1559,14 @@ def subdividir_estrutura_em_grids(matriz_pdb: MatrizPDB, pdb_code: str) -> None:
 
     incluir_residuos = _yes_default(_safe_input(translate("grid_residue_mode_prompt")), default=False)
 
-    dimensoes = calcular_dimensoes(matriz_pdb_para_grids)
+    try:
+        if not matriz_pdb_para_grids:
+            raise ValueError("The selected dataset is empty. Grid bounds require at least one atom.")
+        validate_coordinates(matriz_pdb_para_grids)
+        dimensoes = calcular_dimensoes(matriz_pdb_para_grids)
+    except ValueError as error:
+        print(error)
+        return
 
     try:
         nx = int(_safe_input(translate("enter_num_grids_x")))
@@ -1599,7 +1580,8 @@ def subdividir_estrutura_em_grids(matriz_pdb: MatrizPDB, pdb_code: str) -> None:
         print(translate("grid_numbers_must_be_positive"))
         return
 
-    phys_stats: t.Optional[dict[tuple[int, int, int], dict[str, t.Union[str, float]]]] = None
+    phys_stats = None
+    sampling = None
     if _yes(_safe_input(translate("grid_physical_prompt"))):
         mode_in = _safe_input(translate("grid_phys_mode_prompt")).strip()
         if mode_in == "2":
@@ -1614,6 +1596,9 @@ def subdividir_estrutura_em_grids(matriz_pdb: MatrizPDB, pdb_code: str) -> None:
                 extra = float(extra_in) if extra_in else 0.0
             except ValueError:
                 extra = 0.0
+            if not math.isfinite(extra):
+                print("Grid padding must be finite.")
+                return
             pad = max(_max_vdw_radius(matriz_pdb_para_grids) + extra, 0.0)
             dimensoes = _expand_dims(dimensoes, pad)
 
@@ -1622,25 +1607,44 @@ def subdividir_estrutura_em_grids(matriz_pdb: MatrizPDB, pdb_code: str) -> None:
             voxel = float(voxel_in) if voxel_in else 0.5
         except ValueError:
             voxel = 0.5
-        if voxel <= 0:
-            voxel = 0.5
-        print(translate("grid_physical_note"))
-        phys_stats = _compute_physical_grid_stats(matriz_pdb_para_grids, dimensoes, nx, ny, nz, voxel, phys_mode)
+        sampling = voxel, phys_mode
 
-    grids = calcular_grids(dimensoes, nx, ny, nz)
+    try:
+        grids = calcular_grids(dimensoes, nx, ny, nz)
+        geometric = partition_atoms(matriz_pdb_para_grids, grids)
+    except ValueError as error:
+        print(error)
+        return
+
+    if sampling is not None:
+        print(translate("grid_physical_note"))
+        try:
+            phys_stats = _compute_physical_grid_stats(
+                matriz_pdb_para_grids, dimensoes, nx, ny, nz, *sampling,
+            )
+        except (ValueError, OverflowError) as error:
+            print(f"Physical sampling unavailable: {error}")
+
+    summary = summarize_selections(matriz_pdb_para_grids, geometric) if incluir_residuos else None
+    active = geometric if summary is None else summary.expanded
     print(f"\n{translate('total_subboxes_generated')}: {len(grids)}\n")
+    if grids[0].degenerate_axes:
+        degenerate = ", ".join(grids[0].degenerate_axes)
+        print(f"Zero-span axes: {degenerate}. All slots were retained. Volume-normalized descriptors are unavailable.")
+    if summary is not None:
+        print(f"Whole-residue expansion factor: {summary.expansion_factor:.4f}")
+        print(f"Expanded atom multiplicity histogram: {dict(sorted(Counter(summary.atom_multiplicity).items()))}")
 
     if not pymol_available:
         print(translate("pymol_visualization_unavailable"))
     else:
         try:
             finish_launching()
-            cmd.fetch(pdb_code)
+            mapping = _open_selected_viewer(matriz_pdb_para_grids)
             _pymol_enable_click_info()
             _apply_pymol_style()
 
             if cadeia_sel:
-                cmd.remove(f"not chain {cadeia_sel}")
                 print(translate("visualizing_chain_in_pymol").format(cadeia=cadeia_sel))
 
             colors = ["red", "green", "yellow", "orange", "purple", "cyan", "magenta", "blue"]
@@ -1655,10 +1659,10 @@ def subdividir_estrutura_em_grids(matriz_pdb: MatrizPDB, pdb_code: str) -> None:
                     _grid_phys_stats[f"{grid_name}_sel"] = phys_stats[(g.i, g.j, g.k)]
                 cmd.load_cgo(create_cgo_box(g), grid_name)
 
-                resultados, _ = buscar_aminoacidos_no_grid(matriz_pdb_para_grids, g, incluir_aminoacidos_completos=incluir_residuos)
+                resultados = active[g.index]
                 if resultados:
-                    atom_ids = [a.id for a in resultados]
-                    selection_str = "id " + "+".join(map(str, atom_ids))
+                    atom_ids = [mapping[a.atom_key] for a in resultados]
+                    selection_str = viewer_selection(resultados, mapping)
                     sel_name = f"{grid_name}_sel"
                     cmd.select(sel_name, selection_str)
                     color = colors[(g.i + g.j + g.k) % len(colors)]
@@ -1671,16 +1675,18 @@ def subdividir_estrutura_em_grids(matriz_pdb: MatrizPDB, pdb_code: str) -> None:
                         except Exception:
                             pass
 
-                    residuos_unicos = {(a.residuo, a.sequencia, a.cadeia) for a in resultados}
+                    residuos_unicos = {residue_key(a) for a in resultados}
                     print(f"{translate('aminoacids_in_grid')} {grid_name}:")
-                    for res, seq, ch in sorted(residuos_unicos, key=lambda x: x[1]):
-                        nome_res = AMINOACID_CODES.get(res, res)
-                        print(f"- {translate('residue')}: {nome_res} ({res}), {translate('sequence')}: {seq}, {translate('chain')}: {ch}")
+                    for key in sorted(residuos_unicos, key=lambda r: (r.model, r.chain, r.sequence, r.insertion, r.component)):
+                        name = AMINOACID_CODES.get(key.component, key.component)
+                        print(f"- {translate('residue')}: {name} ({key.component}), "
+                              f"{translate('sequence')}: {key.sequence}{key.insertion}, {translate('chain')}: {key.chain}, "
+                              f"model: {key.model}, hetero: {key.hetero or '-'}")
                     print("")
 
             cmd.show("cgo", "grid_*")
-            cmd.show("cartoon", "all")
-            cmd.zoom("all")
+            cmd.show("cartoon", VIEWER_OBJECT)
+            cmd.zoom(VIEWER_OBJECT)
 
             print(f"\n{translate('instructions_pymol_grid')}")
             print(translate("show_sticks_example"))
@@ -1698,12 +1704,24 @@ def subdividir_estrutura_em_grids(matriz_pdb: MatrizPDB, pdb_code: str) -> None:
             if not g_candidates:
                 print(translate("grid_not_found"))
             else:
-                gsel = g_candidates[0]
-                res_atoms, _ = buscar_aminoacidos_no_grid(matriz_pdb_para_grids, gsel, incluir_aminoacidos_completos=incluir_residuos)
+                index = (gi, gj, gk)
+                res_atoms = active[index]
                 detail_in = _safe_input(translate("grid_inspect_depth")).strip()
                 detailed = (detail_in == "2")
                 phys = phys_stats.get((gi, gj, gk)) if phys_stats else None
-                print(_grid_summary(res_atoms, detailed=detailed, phys=phys))
+                print(f"Geometric atoms: {len(geometric[index])}")
+                if g_candidates[0].collapsed_display_axes:
+                    print("Displayed faces coincide after rounding on axes: "
+                          + ", ".join(g_candidates[0].collapsed_display_axes))
+                if summary is not None:
+                    print(f"Expanded atoms: {len(res_atoms)} | Unique residue keys: {summary.residue_counts[index]}")
+                    print(f"Expanded bounds (Å): {summary.extent[index]}")
+                if res_atoms:
+                    print(_grid_summary(res_atoms, detailed=detailed, phys=phys))
+                else:
+                    print("Empty geometric cell.")
+                    if phys is not None:
+                        print(_physical_summary(phys))
         except Exception as e:
             print(translate("grid_not_found"))
             logger.error(e)
@@ -1717,10 +1735,9 @@ def subdividir_estrutura_em_grids(matriz_pdb: MatrizPDB, pdb_code: str) -> None:
             if not g_candidates:
                 print(translate("grid_not_found"))
                 return
-            gsel = g_candidates[0]
-            res_atoms, _ = buscar_aminoacidos_no_grid(matriz_pdb_para_grids, gsel, incluir_aminoacidos_completos=incluir_residuos)
+            res_atoms = active[gi, gj, gk]
             if not res_atoms:
-                print(translate("grid_not_found"))
+                print("Empty geometric cell.")
                 return
 
             if _yes(_safe_input(translate("export_xyz_prompt"))):
@@ -1746,35 +1763,67 @@ def subdividir_estrutura_em_grids(matriz_pdb: MatrizPDB, pdb_code: str) -> None:
     # -------- Export grid stats --------
     if _yes(_safe_input(translate("grid_export_stats"))):
         stats_name = _safe_input(translate("grid_stats_filename")).strip() or "grid_stats.csv"
-        rows: t.List[dict[str, t.Union[int, float, str]]] = []
-        for g in grids:
-            res_atoms, _ = buscar_aminoacidos_no_grid(matriz_pdb_para_grids, g, incluir_aminoacidos_completos=incluir_residuos)
-            n_atoms = len(res_atoms)
-            vol = max((g.nxmax - g.nxmin) * (g.nymax - g.nymin) * (g.nzmax - g.nzmin), 0.0)
-            density = (n_atoms / vol) if vol > 0 else 0.0
-            b_mean = float(np.mean([a.b_factor for a in res_atoms])) if n_atoms > 0 else 0.0
-
-            row: dict[str, t.Union[int, float, str]] = {
-                "i": g.i, "j": g.j, "k": g.k,
-                "xmin": g.nxmin, "xmax": g.nxmax,
-                "ymin": g.nymin, "ymax": g.nymax,
-                "zmin": g.nzmin, "zmax": g.nzmax,
-                "atoms": n_atoms,
-                "volume_A3": float(vol),
-                "density_atoms_per_A3": float(density),
-                "bfactor_mean": float(b_mean),
-            }
-            if phys_stats:
-                p: dict[str, t.Union[str, float]] = phys_stats.get((g.i, g.j, g.k), {})
-                row["vdw_voxels"] = float(p.get("vdw_voxels", 0.0))
-                row["vdw_volume_A3"] = float(p.get("vdw_volume_A3", 0.0))
-                row["vdw_occupancy_fraction"] = float(p.get("vdw_occupancy_fraction", 0.0))
-                if "vdw_mode" in p:
-                    row["vdw_mode"] = str(p.get("vdw_mode"))
-            rows.append(row)
-
+        if summary is None:
+            summary = summarize_selections(matriz_pdb_para_grids, geometric)
+        rows = _grid_statistics_rows(grids, geometric, active, summary, incluir_residuos, phys_stats)
         pd.DataFrame(rows).to_csv(stats_name, index=False)
+        export_grid_memberships(stats_name, matriz_pdb_para_grids, geometric, summary.expanded)
         print(f"{translate('results_exported')} {stats_name}")
+
+
+def _divide_if_available(numerator, volume):
+    if volume is None or volume <= 0:
+        return None
+    result = numerator / volume
+    return result if math.isfinite(result) else None
+
+
+def _grid_statistics_rows(grids, geometric, active, summary, expanded_scope, phys_stats):
+    neighbors = {index: {} for index in geometric}
+    for (first, second), similarity in summary.neighbor_jaccard.items():
+        neighbors[first][",".join(map(str, second))] = similarity
+        neighbors[second][",".join(map(str, first))] = similarity
+
+    multiplicity_histogram = json.dumps(Counter(summary.atom_multiplicity), sort_keys=True)
+    rows = []
+    for cell in grids:
+        index = cell.index
+        selected_atoms = active[index]
+        b_mean, _, b_count = b_statistics(selected_atoms)
+        geometric_atoms = len(geometric[index])
+        expanded_atoms = len(summary.expanded[index])
+        volume = cell.volume
+        geometric_density = _divide_if_available(geometric_atoms, volume)
+        expanded_ratio = _divide_if_available(expanded_atoms, volume)
+        row = {
+            "i": cell.i, "j": cell.j, "k": cell.k,
+            "xmin": cell.nxmin, "xmax": cell.nxmax,
+            "ymin": cell.nymin, "ymax": cell.nymax,
+            "zmin": cell.nzmin, "zmax": cell.nzmax,
+            "atoms": len(selected_atoms),
+            "volume_A3": volume,
+            "density_atoms_per_A3": None if expanded_scope else geometric_density,
+            "bfactor_mean": b_mean, "bfactor_count": b_count,
+            "selection_scope": "whole_residue" if expanded_scope else "exclusive_geometric",
+            "geometric_atoms": geometric_atoms,
+            "expanded_atoms": expanded_atoms,
+            "unique_residues": summary.residue_counts[index],
+            "geometric_unique_residues": summary.residue_counts[index],
+            "expanded_unique_residues": summary.residue_counts[index],
+            "geometric_atoms_per_A3": geometric_density,
+            "expanded_atoms_per_geometric_A3": expanded_ratio,
+            "degenerate_axes": ",".join(cell.degenerate_axes),
+            "collapsed_display_axes": ",".join(cell.collapsed_display_axes),
+            "expansion_factor": summary.expansion_factor,
+            "global_expanded_atom_multiplicity_histogram": multiplicity_histogram,
+            "neighbor_expanded_jaccard": json.dumps(neighbors[index], sort_keys=True),
+        }
+        for axis, bounds in zip("xyz", summary.extent[index] or ((None, None),) * 3):
+            row[f"expanded_{axis}min"], row[f"expanded_{axis}max"] = bounds
+        if phys_stats:
+            row.update(phys_stats[index])
+        rows.append(row)
+    return rows
 
 def exportar_resultados(
     resultados: t.Sequence[t.Union[Atomo, tuple[Atomo, Atomo, float]]],
@@ -1843,7 +1892,7 @@ def _build_export_rows(
     atoms = [a for a in resultados if isinstance(a, Atomo)]
     tuples_ = [a for a in resultados if not isinstance(a, Atomo)]
 
-    if tuples_ and mode not in ("full", "interactions"):
+    if tuples_ and (not atoms or mode != "full"):
         mode = "interactions"
 
     rows: t.List[dict[str, t.Union[int, float, str]]] = []
@@ -1851,6 +1900,7 @@ def _build_export_rows(
     if mode == "compact":
         for a in atoms:
             rows.append({
+                "Canonical_Atom": identity_json(a),
                 "ID": a.id, "Átomo": a.nome, "Resíduo": a.residuo,
                 "Cadeia": a.cadeia, "Sequência": a.sequencia,
                 "X": a.x, "Y": a.y, "Z": a.z, "Elemento": _infer_element(a.nome, a.tipo_atomo)
@@ -1867,56 +1917,54 @@ def _build_export_rows(
     elif mode == "xyz":
         for a in atoms:
             elem = _infer_element(a.nome, a.tipo_atomo)
-            rows.append({"Elemento": elem, "X": a.x, "Y": a.y, "Z": a.z})
+            rows.append({"Elemento": elem, "X": a.x, "Y": a.y, "Z": a.z, "Canonical_Atom": identity_json(a)})
 
     elif mode == "residue_summary":
-        residue_groups: dict[tuple[str, str, int, str], t.List[Atomo]] = {}
-        for a in atoms:
-            key = (a.residuo, a.cadeia, a.sequencia, a.icode)
-            residue_groups.setdefault(key, []).append(a)
-
-        for (resn, chain, seq, icode), group in residue_groups.items():
+        for group in _group_atoms_by_residue(atoms).values():
+            a = group[0]
+            resn, chain, seq, icode = a.residuo, a.cadeia, a.sequencia, a.icode
             cx, cy, cz = _centroid(group)
-            b_mean = sum(a.b_factor for a in group) / max(len(group), 1)
+            b_mean, b_std, b_count = b_statistics(group)
             xs = [a.x for a in group]
             ys = [a.y for a in group]
             zs = [a.z for a in group]
-            b_std = float(np.std([a.b_factor for a in group])) if len(group) > 1 else 0.0
 
             rows.append({
                 "Resíduo": resn, "Cadeia": chain, "Sequência": seq, "ICode": icode,
+                "Canonical_Residue": json.dumps(a.residue_key._asdict()),
                 "N_átomos": len(group), "Cx": cx, "Cy": cy, "Cz": cz,
                 "X_min": min(xs), "X_max": max(xs),
                 "Y_min": min(ys), "Y_max": max(ys),
                 "Z_min": min(zs), "Z_max": max(zs),
-                "B-factor_médio": float(b_mean),
-                "B-factor_std": float(b_std),
+                "B-factor_médio": b_mean, "bfactor_count": b_count,
+                "B-factor_std": b_std,
             })
 
     elif mode == "chain_summary":
-        chain_groups: dict[str, t.List[Atomo]] = {}
+        chain_groups: dict[tuple, t.List[Atomo]] = {}
         for a in atoms:
-            chain_groups.setdefault(a.cadeia, []).append(a)
+            key = a.residue_key
+            chain_groups.setdefault((key.source, key.model, key.chain, key.author_chain, key.label_chain), []).append(a)
 
-        for chain, group in chain_groups.items():
+        for (source, model, chain, auth_chain, label_chain), group in chain_groups.items():
             xs = [a.x for a in group]
             ys = [a.y for a in group]
             zs = [a.z for a in group]
-            residues = {(a.residuo, a.sequencia, a.icode) for a in group}
+            residues = {a.residue_key for a in group}
             cx, cy, cz = _centroid(group)
-            b_mean = sum(a.b_factor for a in group) / max(len(group), 1)
-            b_std = float(np.std([a.b_factor for a in group])) if len(group) > 1 else 0.0
+            b_mean, b_std, b_count = b_statistics(group)
 
             rows.append({
-                "Cadeia": chain,
+                "Cadeia": chain, "Source": source, "Model": model,
+                "Author_Chain": auth_chain, "Label_Chain": label_chain,
                 "N_átomos": len(group),
                 "N_resíduos": len(residues),
                 "X_min": min(xs), "X_max": max(xs),
                 "Y_min": min(ys), "Y_max": max(ys),
                 "Z_min": min(zs), "Z_max": max(zs),
                 "Cx": cx, "Cy": cy, "Cz": cz,
-                "B-factor_médio": float(b_mean),
-                "B-factor_std": float(b_std),
+                "B-factor_médio": b_mean, "bfactor_count": b_count,
+                "B-factor_std": b_std,
             })
 
     elif mode == "interactions":
@@ -1926,11 +1974,13 @@ def _build_export_rows(
                 "Atomo1_ID": a1.id, "Atomo1_Nome": a1.nome,
                 "Atomo2_ID": a2.id, "Atomo2_Nome": a2.nome,
                 "Distância": float(d),
+                "Canonical_Atom_1": identity_json(a1), "Canonical_Atom_2": identity_json(a2),
             })
 
     else:  # full
         for a in atoms:
             rows.append({
+                "Canonical_Atom": identity_json(a),
                 "ID": a.id,
                 "Nome": a.nome,
                 "Resíduo": AMINOACID_CODES.get(a.residuo, a.residuo),
@@ -2024,7 +2074,7 @@ def _apply_export_filters(
 ) -> t.List[Atomo]:
     out: t.List[Atomo] = []
     for a in atoms:
-        if chains and a.cadeia.upper() not in chains:
+        if chains and not any(_chain_matches(a, chain) for chain in chains):
             continue
         if residues and a.residuo.upper() not in residues:
             continue
@@ -2040,7 +2090,7 @@ def _apply_export_filters(
                 continue
         if b_range:
             lo, hi = b_range
-            if not (lo <= a.b_factor <= hi):
+            if a.b_factor is None or not (lo <= a.b_factor <= hi):
                 continue
         if xyz_box:
             x0, x1, y0, y1, z0, z1 = xyz_box
@@ -2057,77 +2107,39 @@ def _format_pdb_atom_name(name: str, element: str) -> str:
     return f"{n:<4}"[:4]
 
 def _export_atoms_pdb(atoms: t.Sequence[Atomo], filename: str) -> None:
-    with open(filename, "w", encoding="utf-8") as f:
-        for a in atoms:
-            elem = _infer_element(a.nome, a.tipo_atomo).strip().rjust(2)
-            name = _format_pdb_atom_name(a.nome, elem)
-            resn = a.residuo.strip().rjust(3)[:3]
-            chain = (a.cadeia or "A")[:1]
-            seq = a.sequencia if a.sequencia is not None else 1
-            icode = (a.icode or " ")[:1]
-            altloc = (a.altloc or " ")[:1]
-            occ = a.ocupacao if a.ocupacao is not None else 1.00
-            b = a.b_factor if a.b_factor is not None else 0.00
-            record = "HETATM" if (a.hetflag or " ").strip() not in ("", " ") else "ATOM  "
-            f.write(
-                f"{record}{a.id:5d} {name}{altloc}{resn} {chain}{seq:4d}{icode}"
-                f"   {a.x:8.3f}{a.y:8.3f}{a.z:8.3f}{occ:6.2f}{b:6.2f}          {elem}\n"
-            )
-        f.write("END\n")
+    export_pdb(atoms, filename, _export_element, _format_pdb_atom_name)
+
 
 def _export_atoms_cif(atoms: t.Sequence[Atomo], filename: str) -> None:
-    with open(filename, "w", encoding="utf-8") as f:
-        f.write("data_export\n")
-        f.write("loop_\n")
-        f.write("_atom_site.group_PDB\n")
-        f.write("_atom_site.id\n")
-        f.write("_atom_site.type_symbol\n")
-        f.write("_atom_site.label_atom_id\n")
-        f.write("_atom_site.label_comp_id\n")
-        f.write("_atom_site.label_asym_id\n")
-        f.write("_atom_site.label_seq_id\n")
-        f.write("_atom_site.label_alt_id\n")
-        f.write("_atom_site.Cartn_x\n")
-        f.write("_atom_site.Cartn_y\n")
-        f.write("_atom_site.Cartn_z\n")
-        f.write("_atom_site.occupancy\n")
-        f.write("_atom_site.B_iso_or_equiv\n")
-        for a in atoms:
-            elem = _infer_element(a.nome, a.tipo_atomo)
-            chain = (a.cadeia or "A")[:1]
-            seq = a.sequencia if a.sequencia is not None else 1
-            altloc = (a.altloc or ".")[:1]
-            occ = a.ocupacao if a.ocupacao is not None else 1.0
-            group = "HETATM" if (a.hetflag or " ").strip() not in ("", " ") else "ATOM"
-            f.write(
-                f"{group} {a.id} {elem} {a.nome} {a.residuo} {chain} {seq} {altloc} "
-                f"{a.x:.3f} {a.y:.3f} {a.z:.3f} {occ:.2f} {a.b_factor:.2f}\n"
-            )
+    export_cif(atoms, filename, _export_element)
 
-def visualizar_estruturas_secundarias(pdb_code: str) -> None:
+
+def visualizar_estruturas_secundarias(pdb_code: str, atoms=()) -> None:
     if not pymol_available:
         print(translate("pymol_visualization_unavailable"))
         return
     try:
         finish_launching()
-        cmd.fetch(pdb_code)
+        if not atoms:
+            raise ValueError("No selected structural atoms are available for visualization.")
+        _open_selected_viewer(atoms)
         _pymol_enable_click_info()
         _apply_pymol_style()
-        cmd.show("cartoon", "all")
+        cmd.show("cartoon", VIEWER_OBJECT)
         cmd.color("gray", "all")
-        cmd.select("helices", "ss h")
+        cmd.select("helices", f"{VIEWER_OBJECT} and ss h")
         cmd.color("red", "helices")
-        cmd.select("sheets", "ss s")
+        cmd.select("sheets", f"{VIEWER_OBJECT} and ss s")
         cmd.color("yellow", "sheets")
-        cmd.select("turns", "ss l+")
+        cmd.select("turns", f"{VIEWER_OBJECT} and ss l+")
         cmd.color("green", "turns")
-        cmd.zoom("all")
+        cmd.zoom(VIEWER_OBJECT)
         print(translate("secondary_structures_highlighted"))
     except Exception as e:
         print(translate("pymol_visualization_unavailable"))
         logger.error(f"Error in PyMOL visualization: {e}")
 
-def visualizar_ligantes(pdb_code: str, ligantes: t.List[str]) -> None:
+def visualizar_ligantes(pdb_code: str, ligantes: t.List[str], atoms=()) -> None:
     if not ligantes:
         print(translate("no_ligands_found"))
         return
@@ -2136,13 +2148,15 @@ def visualizar_ligantes(pdb_code: str, ligantes: t.List[str]) -> None:
         return
     try:
         finish_launching()
-        cmd.fetch(pdb_code)
+        if not atoms:
+            raise ValueError("No selected structural atoms are available for visualization.")
+        mapping = _open_selected_viewer(atoms)
         _pymol_enable_click_info()
         _apply_pymol_style()
-        cmd.show("cartoon", "polymer")
+        cmd.show("cartoon", f"{VIEWER_OBJECT} and polymer")
         cmd.color("gray", "polymer")
-        lig_str = "+".join(ligantes)
-        cmd.select("ligantes", f"resn {lig_str}")
+        selected = [a for a in atoms if a.residuo in ligantes and a.hetflag.strip()]
+        cmd.select("ligantes", viewer_selection(selected, mapping))
         cmd.show("sticks", "ligantes")
         cmd.color("cyan", "ligantes")
         cmd.zoom("ligantes")
@@ -2151,22 +2165,29 @@ def visualizar_ligantes(pdb_code: str, ligantes: t.List[str]) -> None:
         print(translate("pymol_visualization_unavailable"))
         logger.error(f"Error in PyMOL visualization: {e}")
 
-def colorir_por_bfactor(pdb_code: str) -> None:
+def colorir_por_bfactor(pdb_code: str, atoms=()) -> bool:
+    if any(a.b_factor is None for a in atoms):
+        print("B-factor coloring unavailable for incomplete data.")
+        return False
     if not pymol_available:
         print(translate("pymol_visualization_unavailable"))
-        return
+        return False
     try:
         finish_launching()
-        cmd.fetch(pdb_code)
+        if not atoms:
+            raise ValueError("No selected structural atoms are available for visualization.")
+        _open_selected_viewer(atoms)
         _pymol_enable_click_info()
         _apply_pymol_style()
-        cmd.show("cartoon", "all")
-        cmd.spectrum("b", "blue_white_red", "all")
-        cmd.zoom("all")
+        cmd.show("cartoon", VIEWER_OBJECT)
+        cmd.spectrum("b", "blue_white_red", VIEWER_OBJECT)
+        cmd.zoom(VIEWER_OBJECT)
         print(translate("structure_colored_by_bfactor"))
+        return True
     except Exception as e:
         print(translate("pymol_visualization_unavailable"))
         logger.error(f"Error in PyMOL visualization: {e}")
+        return False
 
 def fechar_pymol() -> None:
     if not pymol_available:
@@ -2209,47 +2230,30 @@ def _toggle_click_mode() -> None:
     print(translate('click_mode_now').format(modo=mode, mode=mode))
 
 def _find_atom_by_spec(matriz_pdb: MatrizPDB, spec: str) -> t.Optional[Atomo]:
-    """
-    spec: "A,50,CA" (chain,residue,atom)
-    Aceita espaços, insertion code (ex: 50A), e fallback para N,C,O se o átomo não existir.
-    """
-    try:
-        parts = [p.strip() for p in spec.split(",")]
-        if len(parts) != 3:
-            return None
-        chain, resi_raw, name = parts
+    """Resolve a source row (#n) or unambiguous chain, residue and atom label."""
+    spec = spec.strip()
+    if spec.startswith("#") and spec[1:].isdigit():
+        matches = [atom for atom in matriz_pdb if atom.source_row == int(spec[1:])]
+        return matches[0] if len(matches) == 1 else None
 
-        # parse resi + icode
-        digits = "".join(ch for ch in resi_raw if ch.isdigit() or ch == "-")
-        icode = "".join(ch for ch in resi_raw if ch.isalpha())
-        resi = int(digits) if digits else None
-
-        def match_atom(target_name: str) -> t.Optional[Atomo]:
-            for a in matriz_pdb:
-                if a.cadeia.upper() != chain.upper():
-                    continue
-                if resi is not None and a.sequencia != resi:
-                    continue
-                if icode and a.icode.upper() != icode.upper():
-                    continue
-                if a.nome.upper() == target_name.upper():
-                    return a
-            return None
-
-        # 1) tenta nome solicitado
-        hit = match_atom(name)
-        if hit:
-            return hit
-
-        # 2) fallback se CA não existe: tenta backbone N,C,O
-        backbone = ["N", "C", "O"]
-        for alt in backbone:
-            hit = match_atom(alt)
-            if hit:
-                return hit
+    parts = [part.strip() for part in spec.split(",")]
+    if len(parts) != 3:
         return None
-    except Exception:
-        return None
+    chain, resi_raw, name = parts
+    # The author sequence can have a format-specific string representation.
+    residues = [atom for atom in matriz_pdb
+                if atom.cadeia == chain
+                and f"{atom.author_sequence if atom.author_sequence is not None else atom.sequencia}{atom.icode}" == resi_raw]
+    matches = [atom for atom in residues if atom.nome.upper() == name.upper()]
+    if matches:
+        return matches[0] if len(matches) == 1 else None
+    if name.upper() == "CA" and len({residue_key(atom) for atom in residues}) == 1:
+        for backbone in ("N", "C", "O"):
+            matches = [atom for atom in residues if atom.nome.upper() == backbone]
+            if len(matches) == 1:
+                return matches[0]
+    return None
+
 
 def _tunneling_path(
     matriz_pdb: MatrizPDB,
@@ -2262,6 +2266,11 @@ def _tunneling_path(
     Peso = dist * fator_elemento (metais=0.5, aromáticos=0.8, padrão=1.0)
     Dijkstra com registro de hops.
     """
+    start_model = (start.source_id, start.modelo)
+    if (end.source_id, end.modelo) != start_model:
+        return TunnelResult(False, "Endpoints belong to different structural sources or models.",
+                            _spec_of(start), _spec_of(end), cutoff, 0.0, 0.0, 0, 0, [], [])
+    matriz_pdb = [atom for atom in matriz_pdb if (atom.source_id, atom.modelo) == start_model]
     try:
         coords = np.array([(a.x, a.y, a.z) for a in matriz_pdb], dtype=float)
         tree = KDTree(coords)
@@ -2480,18 +2489,33 @@ def menu_principal() -> None:
                 continue
             pdb_content, formato = resultado_download
 
-        estrutura = ler_estrutura_pdb(pdb_content, formato, pdb_code)
+        origin = os.path.abspath(path) if modo == "2" else f"RCSB:{pdb_code}"
+        estrutura = ler_estrutura_pdb(pdb_content, formato, pdb_code, origin=origin)
         if estrutura is None:
             print(translate("fail_read_structure"))
             continue
 
         header = ler_cabecalho_de_estrutura(estrutura)
-        matriz_pdb = converter_estrutura_para_atomos(estrutura)
+        model_id = None
+        if len(estrutura.models) > 1:
+            print(f"Available model indices and deposited labels: {estrutura.model_labels}")
+            choice = _safe_input("Model index [Enter = first model]: ").strip()
+            if choice:
+                try:
+                    model_id = int(choice)
+                except ValueError:
+                    print("Enter a valid model index.")
+                    continue
+        try:
+            matriz_pdb = converter_estrutura_para_atomos(estrutura, model_id=model_id)
+        except ValueError as error:
+            print(error)
+            continue
         if not matriz_pdb:
             print(translate("fail_extract_atoms"))
             continue
 
-        ligantes = buscar_ligantes(estrutura)
+        ligantes = buscar_ligantes(estrutura, matriz_pdb)
         historico_acoes: t.List[str] = [f"{translate('pdb_loaded')} {pdb_code}."]
 
         while True:
@@ -2674,7 +2698,7 @@ def menu_principal() -> None:
 
                     export_atoms = list(matriz_pdb)
                     if _yes(_safe_input(translate("export_filter_prompt"))):
-                        chains = {c.strip().upper() for c in _parse_csv_list(_safe_input(translate("export_filter_chain")))}
+                        chains = set(_parse_csv_list(_safe_input(translate("export_filter_chain"))))
                         residues = {r.strip().upper() for r in _parse_csv_list(_safe_input(translate("export_filter_residue")))}
                         seq_range = _parse_range(_safe_input(translate("export_filter_seq")).strip())
                         atom_names = {n.strip().upper() for n in _parse_csv_list(_safe_input(translate("export_filter_atom")))}
@@ -2702,7 +2726,7 @@ def menu_principal() -> None:
 
             elif escolha == "11":
                 while True:
-                    visualizar_estruturas_secundarias(pdb_code)
+                    visualizar_estruturas_secundarias(pdb_code, matriz_pdb)
                     historico_acoes.append(translate("secondary_structures_visualized"))
                     _safe_input(translate("press_enter"))
                     if not _repeat_prompt():
@@ -2710,7 +2734,7 @@ def menu_principal() -> None:
 
             elif escolha == "12":
                 while True:
-                    visualizar_ligantes(pdb_code, ligantes)
+                    visualizar_ligantes(pdb_code, ligantes, matriz_pdb)
                     historico_acoes.append(translate("ligands_visualized"))
                     _safe_input(translate("press_enter"))
                     if not _repeat_prompt():
@@ -2718,8 +2742,8 @@ def menu_principal() -> None:
 
             elif escolha == "13":
                 while True:
-                    colorir_por_bfactor(pdb_code)
-                    historico_acoes.append(translate("structure_colored_by_bfactor_done"))
+                    if colorir_por_bfactor(pdb_code, matriz_pdb):
+                        historico_acoes.append(translate("structure_colored_by_bfactor_done"))
                     _safe_input(translate("press_enter"))
                     if not _repeat_prompt():
                         break
@@ -2756,6 +2780,10 @@ def menu_principal() -> None:
                     _safe_input(translate("press_enter"))
                     if not _repeat_prompt():
                         break
+
+            elif escolha == "20":
+                from qcore_metal_cli import prompt_metal_coordination
+                prompt_metal_coordination(matriz_pdb, _safe_input, _export_atoms_cif)
 
             elif escolha == "19":
                 print(translate("exit_message"))

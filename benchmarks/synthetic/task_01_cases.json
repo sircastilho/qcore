@@ -1,0 +1,4502 @@
+{
+  "seed": 43101,
+  "coordinate_convention": "Synthetic in arbitrary coordinate units",
+  "nonfinite_encoding": "nan or inf strings denote nonfinite test values",
+  "cases": [
+    {
+      "name": "single_atom",
+      "bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        3,
+        4
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Isolated atom, three zero spans.",
+      "invalid": false
+    },
+    {
+      "name": "two_atoms",
+      "bounds": [
+        [
+          -2,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        5,
+        2,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Linear structure, empty cells, global minimum and maximum.",
+      "invalid": false
+    },
+    {
+      "name": "cubic_lattice",
+      "bounds": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            1
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 3,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 3,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            2
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 4,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 4,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            1,
+            0
+          ],
+          "baseline_serial": 5,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 5,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 5,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            1,
+            1
+          ],
+          "baseline_serial": 6,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 6,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 6,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            1,
+            2
+          ],
+          "baseline_serial": 7,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 7,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 7,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            2,
+            0
+          ],
+          "baseline_serial": 8,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 8,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 8,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            2,
+            1
+          ],
+          "baseline_serial": 9,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 9,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 9,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            2,
+            2
+          ],
+          "baseline_serial": 10,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 10,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 10,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            0,
+            0
+          ],
+          "baseline_serial": 11,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 11,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 11,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            0,
+            1
+          ],
+          "baseline_serial": 12,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 12,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 12,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            0,
+            2
+          ],
+          "baseline_serial": 13,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 13,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 13,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            1,
+            0
+          ],
+          "baseline_serial": 14,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 14,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 14,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            1,
+            1
+          ],
+          "baseline_serial": 15,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 15,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 15,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            1,
+            2
+          ],
+          "baseline_serial": 16,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 16,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 16,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            2,
+            0
+          ],
+          "baseline_serial": 17,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 17,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 17,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            2,
+            1
+          ],
+          "baseline_serial": 18,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 18,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 18,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            2,
+            2
+          ],
+          "baseline_serial": 19,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 19,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 19,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            0,
+            0
+          ],
+          "baseline_serial": 20,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 20,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 20,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            0,
+            1
+          ],
+          "baseline_serial": 21,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 21,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 21,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            0,
+            2
+          ],
+          "baseline_serial": 22,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 22,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 22,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            1,
+            0
+          ],
+          "baseline_serial": 23,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 23,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 23,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            1,
+            1
+          ],
+          "baseline_serial": 24,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 24,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 24,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            1,
+            2
+          ],
+          "baseline_serial": 25,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 25,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 25,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            2,
+            0
+          ],
+          "baseline_serial": 26,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 26,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 26,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            2,
+            1
+          ],
+          "baseline_serial": 27,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 27,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 27,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            2,
+            2
+          ],
+          "baseline_serial": 28,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "All axes include internal planes, edges and corners.",
+      "invalid": false
+    },
+    {
+      "name": "rectangular_lattice",
+      "bounds": [
+        [
+          -4,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          -3,
+          0
+        ]
+      ],
+      "shape": [
+        5,
+        5,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -4,
+            0,
+            -3
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -4,
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 3,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 3,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -4,
+            1,
+            -3
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 4,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 4,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -4,
+            1,
+            0
+          ],
+          "baseline_serial": 5,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 5,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 5,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -4,
+            2,
+            -3
+          ],
+          "baseline_serial": 6,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 6,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 6,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -4,
+            2,
+            0
+          ],
+          "baseline_serial": 7,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 7,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 7,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -4,
+            3,
+            -3
+          ],
+          "baseline_serial": 8,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 8,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 8,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -4,
+            3,
+            0
+          ],
+          "baseline_serial": 9,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 9,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 9,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2,
+            0,
+            -3
+          ],
+          "baseline_serial": 10,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 10,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 10,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2,
+            0,
+            0
+          ],
+          "baseline_serial": 11,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 11,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 11,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2,
+            1,
+            -3
+          ],
+          "baseline_serial": 12,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 12,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 12,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2,
+            1,
+            0
+          ],
+          "baseline_serial": 13,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 13,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 13,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2,
+            2,
+            -3
+          ],
+          "baseline_serial": 14,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 14,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 14,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2,
+            2,
+            0
+          ],
+          "baseline_serial": 15,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 15,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 15,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2,
+            3,
+            -3
+          ],
+          "baseline_serial": 16,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 16,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 16,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2,
+            3,
+            0
+          ],
+          "baseline_serial": 17,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 17,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 17,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            -3
+          ],
+          "baseline_serial": 18,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 18,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 18,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "baseline_serial": 19,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 19,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 19,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            1,
+            -3
+          ],
+          "baseline_serial": 20,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 20,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 20,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            1,
+            0
+          ],
+          "baseline_serial": 21,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 21,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 21,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            2,
+            -3
+          ],
+          "baseline_serial": 22,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 22,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 22,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            2,
+            0
+          ],
+          "baseline_serial": 23,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 23,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 23,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            3,
+            -3
+          ],
+          "baseline_serial": 24,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 24,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 24,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            3,
+            0
+          ],
+          "baseline_serial": 25,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Negative coordinates and requested 25 cells.",
+      "invalid": false
+    },
+    {
+      "name": "planar",
+      "bounds": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        2,
+        3
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            1,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 3,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 3,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            2,
+            0
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 4,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 4,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            0,
+            0
+          ],
+          "baseline_serial": 5,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 5,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 5,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            1,
+            0
+          ],
+          "baseline_serial": 6,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 6,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 6,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            2,
+            0
+          ],
+          "baseline_serial": 7,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 7,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 7,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            0,
+            0
+          ],
+          "baseline_serial": 8,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 8,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 8,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            1,
+            0
+          ],
+          "baseline_serial": 9,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 9,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 9,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2,
+            2,
+            0
+          ],
+          "baseline_serial": 10,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Planar structure with a subdivided zero-span z axis.",
+      "invalid": false
+    },
+    {
+      "name": "boundary_nextafter",
+      "bounds": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2e-09,
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 3,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 3,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1e-09,
+            0,
+            0
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 4,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 4,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -5e-324,
+            0,
+            0
+          ],
+          "baseline_serial": 5,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 5,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 5,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "baseline_serial": 6,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 6,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 6,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            5e-324,
+            0,
+            0
+          ],
+          "baseline_serial": 7,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 7,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 7,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            0,
+            0
+          ],
+          "baseline_serial": 8,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Exact and adjacent binary64 values at the interior face.",
+      "invalid": false
+    },
+    {
+      "name": "translated_boundary",
+      "bounds": [
+        [
+          4194303,
+          4194305
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            4194303,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            4194303.999999998,
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 3,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 3,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            4194303.999999999,
+            0,
+            0
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 4,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 4,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            4194304.0,
+            0,
+            0
+          ],
+          "baseline_serial": 5,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 5,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 5,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            4194304,
+            0,
+            0
+          ],
+          "baseline_serial": 6,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 6,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 6,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            4194304.0,
+            0,
+            0
+          ],
+          "baseline_serial": 7,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 7,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 7,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            4194305,
+            0,
+            0
+          ],
+          "baseline_serial": 8,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Translation of near-boundary points; rounding can collapse offsets.",
+      "invalid": false
+    },
+    {
+      "name": "translation_exact_origin",
+      "bounds": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1.0477378964424133e-09,
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 3,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 3,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            0,
+            0
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "All coordinates remain exact after translation; near-face atom is left of the original shifted boundary.",
+      "invalid": false
+    },
+    {
+      "name": "translation_exact_displaced",
+      "bounds": [
+        [
+          1048575,
+          1048577
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1048575,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1048575.999999999,
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 3,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 3,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1048577,
+            0,
+            0
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Translation by 2**20 preserves local offsets exactly but rounds the modern shifted boundary.",
+      "invalid": false
+    },
+    {
+      "name": "scaled_unit",
+      "bounds": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.25,
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 3,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 3,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            0,
+            0
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Unit-scale parent for uniform scaling.",
+      "invalid": false
+    },
+    {
+      "name": "scaled_tiny",
+      "bounds": [
+        [
+          0,
+          1e-12
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.5e-13,
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 3,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 3,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1e-12,
+            0,
+            0
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Uniform scaling narrows cells below the modern fixed tolerance.",
+      "invalid": false
+    },
+    {
+      "name": "large_span",
+      "bounds": [
+        [
+          -1e+308,
+          1e+308
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1e+308,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 3,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 3,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1e+308,
+            0,
+            0
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Finite global range whose binary64 subtraction overflows.",
+      "invalid": false
+    },
+    {
+      "name": "empty",
+      "bounds": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "shape": [
+        3,
+        2,
+        1
+      ],
+      "atoms": [],
+      "purpose": "All geometric cells remain present.",
+      "invalid": false
+    },
+    {
+      "name": "random_dyadic",
+      "bounds": [
+        [
+          -4,
+          4
+        ],
+        [
+          -4,
+          4
+        ],
+        [
+          -4,
+          4
+        ]
+      ],
+      "shape": [
+        4,
+        4,
+        4
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.75,
+            0.4375,
+            3.0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.75,
+            -0.9375,
+            -3.375
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 3,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 3,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.5625,
+            -2.1875,
+            -1.375
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 4,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 4,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2.0625,
+            -0.5,
+            -0.3125
+          ],
+          "baseline_serial": 5,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 5,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 5,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.3125,
+            1.3125,
+            -0.3125
+          ],
+          "baseline_serial": 6,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 6,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 6,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.0625,
+            1.625,
+            -0.125
+          ],
+          "baseline_serial": 7,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 7,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 7,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2.5,
+            -3.9375,
+            3.375
+          ],
+          "baseline_serial": 8,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 8,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 8,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2.125,
+            -0.0625,
+            -1.0625
+          ],
+          "baseline_serial": 9,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 9,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 9,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.5625,
+            -1.9375,
+            0.8125
+          ],
+          "baseline_serial": 10,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 10,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 10,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2.25,
+            -2.25,
+            0.625
+          ],
+          "baseline_serial": 11,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 11,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 11,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            4.0,
+            3.6875,
+            -1.0625
+          ],
+          "baseline_serial": 12,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 12,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 12,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.6875,
+            2.1875,
+            3.1875
+          ],
+          "baseline_serial": 13,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 13,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 13,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.75,
+            1.0625,
+            1.4375
+          ],
+          "baseline_serial": 14,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 14,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 14,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.0,
+            3.5625,
+            1.0
+          ],
+          "baseline_serial": 15,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 15,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 15,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.4375,
+            -0.5625,
+            0.6875
+          ],
+          "baseline_serial": 16,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 16,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 16,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1.5,
+            0.875,
+            -0.375
+          ],
+          "baseline_serial": 17,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 17,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 17,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.4375,
+            -2.75,
+            3.1875
+          ],
+          "baseline_serial": 18,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 18,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 18,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1.3125,
+            1.625,
+            1.5
+          ],
+          "baseline_serial": 19,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 19,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 19,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.1875,
+            -3.0625,
+            -2.0
+          ],
+          "baseline_serial": 20,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 20,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 20,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.3125,
+            1.0625,
+            -0.9375
+          ],
+          "baseline_serial": 21,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 21,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 21,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.5625,
+            1.25,
+            -3.875
+          ],
+          "baseline_serial": 22,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 22,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 22,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.3125,
+            -3.375,
+            1.9375
+          ],
+          "baseline_serial": 23,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 23,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 23,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            3.625,
+            3.75,
+            0.375
+          ],
+          "baseline_serial": 24,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 24,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 24,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.0625,
+            0.6875,
+            1.375
+          ],
+          "baseline_serial": 25,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 25,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 25,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.625,
+            -3.9375,
+            -1.0625
+          ],
+          "baseline_serial": 26,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 26,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 26,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.4375,
+            -0.0625,
+            -2.0625
+          ],
+          "baseline_serial": 27,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 27,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 27,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.0625,
+            -0.875,
+            0.0625
+          ],
+          "baseline_serial": 28,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 28,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 28,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.5625,
+            0.375,
+            -2.1875
+          ],
+          "baseline_serial": 29,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 29,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 29,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.375,
+            3.75,
+            3.0
+          ],
+          "baseline_serial": 30,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 30,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 30,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.375,
+            -1.3125,
+            0.375
+          ],
+          "baseline_serial": 31,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 31,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 31,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.75,
+            -1.875,
+            -0.75
+          ],
+          "baseline_serial": 32,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 32,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 32,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            3.1875,
+            -2.1875,
+            1.5
+          ],
+          "baseline_serial": 33,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 33,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 33,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.3125,
+            -3.625,
+            -1.0
+          ],
+          "baseline_serial": 34,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 34,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 34,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.5,
+            2.75,
+            -1.25
+          ],
+          "baseline_serial": 35,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 35,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 35,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.4375,
+            -2.625,
+            -0.375
+          ],
+          "baseline_serial": 36,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 36,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 36,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2.125,
+            -1.125,
+            -0.9375
+          ],
+          "baseline_serial": 37,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 37,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 37,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            3.9375,
+            1.875,
+            1.4375
+          ],
+          "baseline_serial": 38,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 38,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 38,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            3.75,
+            2.875,
+            -1.5625
+          ],
+          "baseline_serial": 39,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 39,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 39,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.25,
+            -3.4375,
+            1.25
+          ],
+          "baseline_serial": 40,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 40,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 40,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            3.5625,
+            -1.875,
+            3.875
+          ],
+          "baseline_serial": 41,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 41,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 41,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.25,
+            -3.3125,
+            -1.5625
+          ],
+          "baseline_serial": 42,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 42,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 42,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2.0,
+            2.1875,
+            -2.25
+          ],
+          "baseline_serial": 43,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 43,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 43,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.3125,
+            0.0625,
+            0.6875
+          ],
+          "baseline_serial": 44,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 44,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 44,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1.5,
+            -1.75,
+            -2.5625
+          ],
+          "baseline_serial": 45,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 45,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 45,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            4.0,
+            -3.625,
+            0.8125
+          ],
+          "baseline_serial": 46,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 46,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 46,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.5,
+            1.8125,
+            -2.5625
+          ],
+          "baseline_serial": 47,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 47,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 47,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.6875,
+            -3.3125,
+            3.375
+          ],
+          "baseline_serial": 48,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 48,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 48,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1.5625,
+            -3.0625,
+            -1.75
+          ],
+          "baseline_serial": 49,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 49,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 49,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.875,
+            1.625,
+            -2.3125
+          ],
+          "baseline_serial": 50,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 50,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 50,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2.8125,
+            1.9375,
+            2.125
+          ],
+          "baseline_serial": 51,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 51,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 51,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.4375,
+            1.25,
+            -0.75
+          ],
+          "baseline_serial": 52,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 52,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 52,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            3.625,
+            0.3125,
+            3.5
+          ],
+          "baseline_serial": 53,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 53,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 53,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.4375,
+            -3.6875,
+            1.5625
+          ],
+          "baseline_serial": 54,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 54,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 54,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1.875,
+            -2.6875,
+            0.4375
+          ],
+          "baseline_serial": 55,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 55,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 55,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1.5625,
+            1.1875,
+            -0.75
+          ],
+          "baseline_serial": 56,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 56,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 56,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.375,
+            1.1875,
+            0.4375
+          ],
+          "baseline_serial": 57,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 57,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 57,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2.8125,
+            1.5625,
+            0.375
+          ],
+          "baseline_serial": 58,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 58,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 58,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.125,
+            1.5625,
+            -2.5
+          ],
+          "baseline_serial": 59,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 59,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 59,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.25,
+            2.1875,
+            1.9375
+          ],
+          "baseline_serial": 60,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 60,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 60,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            3.9375,
+            -1.8125,
+            2.5
+          ],
+          "baseline_serial": 61,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 61,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 61,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.5,
+            1.0,
+            -0.6875
+          ],
+          "baseline_serial": 62,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 62,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 62,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.4375,
+            -3.3125,
+            -3.75
+          ],
+          "baseline_serial": 63,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 63,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 63,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.1875,
+            2.375,
+            3.625
+          ],
+          "baseline_serial": 64,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 64,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 64,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.0625,
+            0.25,
+            -3.3125
+          ],
+          "baseline_serial": 65,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 65,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 65,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2.0625,
+            3.375,
+            3.875
+          ],
+          "baseline_serial": 66,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 66,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 66,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.875,
+            1.375,
+            2.4375
+          ],
+          "baseline_serial": 67,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 67,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 67,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.0625,
+            0.1875,
+            2.5
+          ],
+          "baseline_serial": 68,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 68,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 68,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.875,
+            4.0,
+            -3.5625
+          ],
+          "baseline_serial": 69,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 69,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 69,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.625,
+            -3.9375,
+            2.125
+          ],
+          "baseline_serial": 70,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 70,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 70,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2.8125,
+            -0.5,
+            0.0
+          ],
+          "baseline_serial": 71,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 71,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 71,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.4375,
+            -0.5,
+            2.4375
+          ],
+          "baseline_serial": 72,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 72,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 72,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.375,
+            3.5,
+            0.3125
+          ],
+          "baseline_serial": 73,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 73,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 73,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.5625,
+            1.625,
+            1.625
+          ],
+          "baseline_serial": 74,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 74,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 74,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.0625,
+            -0.4375,
+            -2.9375
+          ],
+          "baseline_serial": 75,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 75,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 75,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.75,
+            3.25,
+            0.9375
+          ],
+          "baseline_serial": 76,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 76,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 76,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2.0,
+            3.5,
+            0.6875
+          ],
+          "baseline_serial": 77,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 77,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 77,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.0625,
+            1.9375,
+            -1.125
+          ],
+          "baseline_serial": 78,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 78,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 78,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.875,
+            -3.3125,
+            1.125
+          ],
+          "baseline_serial": 79,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 79,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 79,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1.0,
+            1.25,
+            2.625
+          ],
+          "baseline_serial": 80,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 80,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 80,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.75,
+            -1.5,
+            -0.8125
+          ],
+          "baseline_serial": 81,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 81,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 81,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.25,
+            -3.75,
+            -2.5
+          ],
+          "baseline_serial": 82,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 82,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 82,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            3.0625,
+            -2.125,
+            -0.4375
+          ],
+          "baseline_serial": 83,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 83,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 83,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.125,
+            1.0,
+            -1.375
+          ],
+          "baseline_serial": 84,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 84,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 84,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            3.375,
+            -3.5,
+            -3.3125
+          ],
+          "baseline_serial": 85,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 85,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 85,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.4375,
+            -2.875,
+            -2.625
+          ],
+          "baseline_serial": 86,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 86,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 86,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.8125,
+            -1.875,
+            -1.9375
+          ],
+          "baseline_serial": 87,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 87,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 87,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -2.3125,
+            1.875,
+            -1.9375
+          ],
+          "baseline_serial": 88,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 88,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 88,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.3125,
+            3.5,
+            -3.0
+          ],
+          "baseline_serial": 89,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 89,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 89,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            3.625,
+            -1.625,
+            0.375
+          ],
+          "baseline_serial": 90,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 90,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 90,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.125,
+            1.8125,
+            4.0
+          ],
+          "baseline_serial": 91,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 91,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 91,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.25,
+            -0.5,
+            3.875
+          ],
+          "baseline_serial": 92,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 92,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 92,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.4375,
+            -2.1875,
+            -0.375
+          ],
+          "baseline_serial": 93,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 93,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 93,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            3.25,
+            -0.0625,
+            -0.6875
+          ],
+          "baseline_serial": 94,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 94,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 94,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.8125,
+            1.6875,
+            3.5
+          ],
+          "baseline_serial": 95,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 95,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 95,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            3.75,
+            -1.375,
+            -2.25
+          ],
+          "baseline_serial": 96,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 96,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 96,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.3125,
+            -1.875,
+            0.125
+          ],
+          "baseline_serial": 97,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 97,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 97,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.8125,
+            0.4375,
+            2.9375
+          ],
+          "baseline_serial": 98,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 98,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 98,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -3.3125,
+            -0.375,
+            -2.125
+          ],
+          "baseline_serial": 99,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 99,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 99,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -0.75,
+            -0.5625,
+            2.25
+          ],
+          "baseline_serial": 100,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 100,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 100,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            -1.625,
+            -0.875,
+            -3.5
+          ],
+          "baseline_serial": 101,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Uniform dyadic-coordinate draw, Python Random seed 43101.",
+      "invalid": false
+    },
+    {
+      "name": "outside",
+      "bounds": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.0000000000000002,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Reject a coordinate outside the global maximum before indexing.",
+      "invalid": true
+    },
+    {
+      "name": "nonfinite",
+      "bounds": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            "nan",
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": 2,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 2,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            "inf",
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Reject nonfinite coordinates.",
+      "invalid": true
+    },
+    {
+      "name": "invalid_count_zero",
+      "bounds": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        0,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Reject zero subdivisions.",
+      "invalid": true
+    },
+    {
+      "name": "invalid_count_negative",
+      "bounds": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        -1,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Reject negative subdivisions.",
+      "invalid": true
+    },
+    {
+      "name": "invalid_count_float",
+      "bounds": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2.0,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": 1,
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Reject float subdivisions.",
+      "invalid": true
+    },
+    {
+      "name": "clean_residue_overlap",
+      "bounds": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": "span:left",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.25,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "span:right",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.25,
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "inside:1",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 5,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.5,
+            0,
+            0
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "inside:2",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 5,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.75,
+            0,
+            0
+          ],
+          "baseline_serial": 5,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "right:only",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 6,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.75,
+            0,
+            0
+          ],
+          "baseline_serial": 6,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Isolated analytic overlap: geometric counts (3, 2), expanded counts (4, 3), two shared identities and five union identities.",
+      "invalid": false
+    },
+    {
+      "name": "residue_identity",
+      "bounds": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "shape": [
+        3,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": "cross:m0:1",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.2,
+            0,
+            0
+          ],
+          "baseline_serial": 1,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "cross:m0:2",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1,
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "cross:m0:3",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.6,
+            0,
+            0
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "chainB:1",
+          "residue_id": {
+            "model": 0,
+            "chain": "B",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.1,
+            0,
+            0
+          ],
+          "baseline_serial": 5,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "chainB:2",
+          "residue_id": {
+            "model": 0,
+            "chain": "B",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.7,
+            0,
+            0
+          ],
+          "baseline_serial": 6,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "insertionA:1",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "A",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.9,
+            0,
+            0
+          ],
+          "baseline_serial": 7,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "cross:m1:1",
+          "residue_id": {
+            "model": 1,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.2,
+            0,
+            0
+          ],
+          "baseline_serial": 1,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "hetero:1",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": "H_GLY",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            2.4,
+            0,
+            0
+          ],
+          "baseline_serial": 9,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "inside:1",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 5,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.1,
+            0,
+            0
+          ],
+          "baseline_serial": 10,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "inside:altA",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 5,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.8,
+            0,
+            0
+          ],
+          "baseline_serial": 11,
+          "selected_altloc": "A"
+        },
+        {
+          "atom_id": "two:1",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 6,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.4,
+            0,
+            0
+          ],
+          "baseline_serial": 12,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "two:2",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 6,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.6,
+            0,
+            0
+          ],
+          "baseline_serial": 13,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "Three-cell and two-cell residues, exact boundary, inscode, chains, repeated atom serial across models, hetero identity and selected alternate A. Alternate B is outside the selected universe and has no fixture atom.",
+      "invalid": false
+    },
+    {
+      "name": "boundary_expands_residue",
+      "bounds": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "atoms": [
+        {
+          "atom_id": "seed:left",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.25,
+            0,
+            0
+          ],
+          "baseline_serial": 2,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "seed:near_face",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 1,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            0.9999999999999999,
+            0,
+            0
+          ],
+          "baseline_serial": 3,
+          "selected_altloc": ""
+        },
+        {
+          "atom_id": "seed:right_control",
+          "residue_id": {
+            "model": 0,
+            "chain": "A",
+            "hetero": " ",
+            "sequence": 6,
+            "insertion": "",
+            "name": "GLY"
+          },
+          "xyz": [
+            1.5,
+            0,
+            0
+          ],
+          "baseline_serial": 4,
+          "selected_altloc": ""
+        }
+      ],
+      "purpose": "One reassigned atom adds its entire two-atom residue to the right cell.",
+      "invalid": false
+    }
+  ]
+}

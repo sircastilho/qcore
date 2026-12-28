@@ -1,0 +1,14 @@
+{
+  "description": "Independently authored synthetic expected values. The expected x lists are multisets per selected structural model.",
+  "first_model_x": [-6, -4, -3, -2, -1, 2, 3, 4, 5, 6, 7, 8],
+  "second_model_x": [20, 21],
+  "conformer_A_crossed_x": [-2, -1, 2],
+  "conformer_B_crossed_x": [-2, -1, 1],
+  "gly_polymer_first_model_residue_x": [-2, -1, 2],
+  "hetero_collision_x": 3,
+  "insertion_code_x": 4,
+  "chain_B_repeat_x": -3,
+  "mmcif_ligand_alias": {"auth_asym_id": "A", "label_asym_id": "H", "auth_atom_id": "C1", "label_atom_id": "CL"},
+  "mmcif_missing_occupancy_x": -5,
+  "pdb_occupancy_tie_x": [-4, -5]
+}

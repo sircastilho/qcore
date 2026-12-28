@@ -1,0 +1,24 @@
+MODRES SYNX MSE A   11  MET  Synthetic modified residue
+MODEL        1
+ATOM      1    N GLY A   7      -2.000   0.000   0.000  1.00 20.00           N
+ATOM      2   CAAGLY A   7      -1.000   0.000   0.000  0.80 20.00           C
+ATOM      3   CABGLY A   7       1.000   0.000   0.000  0.20 20.00           C
+ATOM      4    CAGLY A   7       2.000   0.000   0.000  0.30 20.00           C
+ATOM      5    CBGLY A   7      -1.000   0.000   0.000  0.70 20.00           C
+HETATM    6   CA GLY A   7       3.000   0.000   0.000  1.00 20.00           C
+ATOM      7   CA GLY A   7A      4.000   0.000   0.000  1.00 20.00           C
+HETATM    8   FE  FE A   8       5.000   0.000   0.000  1.00 20.00          FE
+HETATM    9   C1 HEM A   9       6.000   0.000   0.000  1.00 20.00           C
+HETATM   10    O HOH A  10       7.000   0.000   0.000  1.00 20.00           O
+HETATM   11   SE MSE A  11       8.000   0.000   0.000  1.00 20.00          SE
+ATOM     12   CA ALA B   7      -3.000   0.000   0.000  1.00 20.00           C
+ATOM     13   CAAALA B   8      -4.000   0.000   0.000  0.50 20.00           C
+ATOM     14   CABALA B   8      -5.000   0.000   0.000  0.50 20.00           C
+ATOM     15   CAASER B   9      -6.000   0.000   0.000  0.60 20.00           C
+ATOM     16   CABCYS B   9      -7.000   0.000   0.000  0.40 20.00           C
+ENDMDL
+MODEL        2
+ATOM      1    N GLY A   7      20.000   0.000   0.000  1.00 20.00           N
+ATOM      2   CA GLY A   7      21.000   0.000   0.000  1.00 20.00           C
+ENDMDL
+END

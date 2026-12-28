@@ -1,0 +1,15 @@
+{
+  "instrument": "Bruker ECM3 / NanoScope 6 / 2675AI",
+  "source": "10.1021/acs.jpclett.4c01796 SI Fig. S9A",
+  "sample": "HOPG-BA-BOD",
+  "reported_window_nm": 50,
+  "bias_mV": 100,
+  "caption_current_nA": 3.9,
+  "engage_upper_pA": 500,
+  "size_nm": null,
+  "shape_rc": null,
+  "convention": null,
+  "first_center_nm": null,
+  "col_direction": null,
+  "row_direction": null
+}

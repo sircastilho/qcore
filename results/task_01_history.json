@@ -1,0 +1,1516 @@
+{
+  "baseline": "3f54391daa59d2a6173150a5780585a40856c17f",
+  "blobs": {
+    "1b9b41ac6c3dc0e5c343600810d94a87840f4aba": {
+      "configurations": {
+        "5x5x1": {
+          "cell_count": 25,
+          "exclusive_atom_membership": {
+            "1": [
+              "grid_0_0_0"
+            ],
+            "2": [
+              "grid_1_1_0"
+            ],
+            "3": [
+              "grid_4_4_0"
+            ]
+          },
+          "expanded_atom_membership": {
+            "1": [
+              "grid_0_0_0"
+            ],
+            "2": [
+              "grid_1_1_0",
+              "grid_4_4_0"
+            ],
+            "3": [
+              "grid_1_1_0",
+              "grid_4_4_0"
+            ]
+          },
+          "indices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ],
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              4,
+              4,
+              0
+            ]
+          ],
+          "labels": [
+            "grid_0_0_0",
+            "grid_0_1_0",
+            "grid_0_2_0",
+            "grid_0_3_0",
+            "grid_0_4_0",
+            "grid_1_0_0",
+            "grid_1_1_0",
+            "grid_1_2_0",
+            "grid_1_3_0",
+            "grid_1_4_0",
+            "grid_2_0_0",
+            "grid_2_1_0",
+            "grid_2_2_0",
+            "grid_2_3_0",
+            "grid_2_4_0",
+            "grid_3_0_0",
+            "grid_3_1_0",
+            "grid_3_2_0",
+            "grid_3_3_0",
+            "grid_3_4_0",
+            "grid_4_0_0",
+            "grid_4_1_0",
+            "grid_4_2_0",
+            "grid_4_3_0",
+            "grid_4_4_0"
+          ]
+        },
+        "5x6x1": {
+          "cell_count": 30,
+          "exclusive_atom_membership": {
+            "1": [
+              "grid_0_0_0"
+            ],
+            "2": [
+              "grid_1_1_0"
+            ],
+            "3": [
+              "grid_4_5_0"
+            ]
+          },
+          "expanded_atom_membership": {
+            "1": [
+              "grid_0_0_0"
+            ],
+            "2": [
+              "grid_1_1_0",
+              "grid_4_5_0"
+            ],
+            "3": [
+              "grid_1_1_0",
+              "grid_4_5_0"
+            ]
+          },
+          "indices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              5,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              2,
+              5,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ],
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ],
+            [
+              3,
+              5,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              4,
+              4,
+              0
+            ],
+            [
+              4,
+              5,
+              0
+            ]
+          ],
+          "labels": [
+            "grid_0_0_0",
+            "grid_0_1_0",
+            "grid_0_2_0",
+            "grid_0_3_0",
+            "grid_0_4_0",
+            "grid_0_5_0",
+            "grid_1_0_0",
+            "grid_1_1_0",
+            "grid_1_2_0",
+            "grid_1_3_0",
+            "grid_1_4_0",
+            "grid_1_5_0",
+            "grid_2_0_0",
+            "grid_2_1_0",
+            "grid_2_2_0",
+            "grid_2_3_0",
+            "grid_2_4_0",
+            "grid_2_5_0",
+            "grid_3_0_0",
+            "grid_3_1_0",
+            "grid_3_2_0",
+            "grid_3_3_0",
+            "grid_3_4_0",
+            "grid_3_5_0",
+            "grid_4_0_0",
+            "grid_4_1_0",
+            "grid_4_2_0",
+            "grid_4_3_0",
+            "grid_4_4_0",
+            "grid_4_5_0"
+          ]
+        }
+      },
+      "paths": [
+        "qcore_gui_pyside.py",
+        "qcore_studio.py"
+      ]
+    },
+    "4467f8dc3c5c39e69f57f049ae7a5f45b1cab513": {
+      "configurations": {
+        "5x5x1": {
+          "cell_count": 25,
+          "exclusive_atom_membership": {
+            "1": [
+              "grid_0_0_0"
+            ],
+            "2": [
+              "grid_1_1_0"
+            ],
+            "3": [
+              "grid_4_4_0"
+            ]
+          },
+          "expanded_atom_membership": {
+            "1": [
+              "grid_0_0_0"
+            ],
+            "2": [
+              "grid_1_1_0",
+              "grid_4_4_0"
+            ],
+            "3": [
+              "grid_1_1_0",
+              "grid_4_4_0"
+            ]
+          },
+          "indices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ],
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              4,
+              4,
+              0
+            ]
+          ],
+          "labels": [
+            "grid_0_0_0",
+            "grid_0_1_0",
+            "grid_0_2_0",
+            "grid_0_3_0",
+            "grid_0_4_0",
+            "grid_1_0_0",
+            "grid_1_1_0",
+            "grid_1_2_0",
+            "grid_1_3_0",
+            "grid_1_4_0",
+            "grid_2_0_0",
+            "grid_2_1_0",
+            "grid_2_2_0",
+            "grid_2_3_0",
+            "grid_2_4_0",
+            "grid_3_0_0",
+            "grid_3_1_0",
+            "grid_3_2_0",
+            "grid_3_3_0",
+            "grid_3_4_0",
+            "grid_4_0_0",
+            "grid_4_1_0",
+            "grid_4_2_0",
+            "grid_4_3_0",
+            "grid_4_4_0"
+          ]
+        },
+        "5x6x1": {
+          "cell_count": 30,
+          "exclusive_atom_membership": {
+            "1": [
+              "grid_0_0_0"
+            ],
+            "2": [
+              "grid_1_1_0"
+            ],
+            "3": [
+              "grid_4_5_0"
+            ]
+          },
+          "expanded_atom_membership": {
+            "1": [
+              "grid_0_0_0"
+            ],
+            "2": [
+              "grid_1_1_0",
+              "grid_4_5_0"
+            ],
+            "3": [
+              "grid_1_1_0",
+              "grid_4_5_0"
+            ]
+          },
+          "indices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              5,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              2,
+              5,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ],
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ],
+            [
+              3,
+              5,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              4,
+              4,
+              0
+            ],
+            [
+              4,
+              5,
+              0
+            ]
+          ],
+          "labels": [
+            "grid_0_0_0",
+            "grid_0_1_0",
+            "grid_0_2_0",
+            "grid_0_3_0",
+            "grid_0_4_0",
+            "grid_0_5_0",
+            "grid_1_0_0",
+            "grid_1_1_0",
+            "grid_1_2_0",
+            "grid_1_3_0",
+            "grid_1_4_0",
+            "grid_1_5_0",
+            "grid_2_0_0",
+            "grid_2_1_0",
+            "grid_2_2_0",
+            "grid_2_3_0",
+            "grid_2_4_0",
+            "grid_2_5_0",
+            "grid_3_0_0",
+            "grid_3_1_0",
+            "grid_3_2_0",
+            "grid_3_3_0",
+            "grid_3_4_0",
+            "grid_3_5_0",
+            "grid_4_0_0",
+            "grid_4_1_0",
+            "grid_4_2_0",
+            "grid_4_3_0",
+            "grid_4_4_0",
+            "grid_4_5_0"
+          ]
+        }
+      },
+      "paths": [
+        "Q-Corev0.1.0.py",
+        "qcore.py"
+      ]
+    },
+    "affd223d016ea9f0ae5ad5d60368b045b0c76951": {
+      "configurations": {
+        "5x5x1": {
+          "cell_count": 25,
+          "exclusive_atom_membership": {
+            "1": [
+              "grid_0_0_0"
+            ],
+            "2": [
+              "grid_0_0_0",
+              "grid_0_1_0",
+              "grid_1_0_0",
+              "grid_1_1_0"
+            ],
+            "3": [
+              "grid_4_4_0"
+            ]
+          },
+          "expanded_atom_membership": {
+            "1": [
+              "grid_0_0_0"
+            ],
+            "2": [
+              "grid_0_0_0",
+              "grid_0_1_0",
+              "grid_1_0_0",
+              "grid_1_1_0",
+              "grid_4_4_0"
+            ],
+            "3": [
+              "grid_0_0_0",
+              "grid_0_1_0",
+              "grid_1_0_0",
+              "grid_1_1_0",
+              "grid_4_4_0"
+            ]
+          },
+          "indices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ],
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              4,
+              4,
+              0
+            ]
+          ],
+          "labels": [
+            "grid_0_0_0",
+            "grid_0_1_0",
+            "grid_0_2_0",
+            "grid_0_3_0",
+            "grid_0_4_0",
+            "grid_1_0_0",
+            "grid_1_1_0",
+            "grid_1_2_0",
+            "grid_1_3_0",
+            "grid_1_4_0",
+            "grid_2_0_0",
+            "grid_2_1_0",
+            "grid_2_2_0",
+            "grid_2_3_0",
+            "grid_2_4_0",
+            "grid_3_0_0",
+            "grid_3_1_0",
+            "grid_3_2_0",
+            "grid_3_3_0",
+            "grid_3_4_0",
+            "grid_4_0_0",
+            "grid_4_1_0",
+            "grid_4_2_0",
+            "grid_4_3_0",
+            "grid_4_4_0"
+          ]
+        },
+        "5x6x1": {
+          "cell_count": 30,
+          "exclusive_atom_membership": {
+            "1": [
+              "grid_0_0_0"
+            ],
+            "2": [
+              "grid_0_1_0",
+              "grid_1_1_0"
+            ],
+            "3": [
+              "grid_4_5_0"
+            ]
+          },
+          "expanded_atom_membership": {
+            "1": [
+              "grid_0_0_0"
+            ],
+            "2": [
+              "grid_0_1_0",
+              "grid_1_1_0",
+              "grid_4_5_0"
+            ],
+            "3": [
+              "grid_0_1_0",
+              "grid_1_1_0",
+              "grid_4_5_0"
+            ]
+          },
+          "indices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              5,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              2,
+              5,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ],
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ],
+            [
+              3,
+              5,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              4,
+              4,
+              0
+            ],
+            [
+              4,
+              5,
+              0
+            ]
+          ],
+          "labels": [
+            "grid_0_0_0",
+            "grid_0_1_0",
+            "grid_0_2_0",
+            "grid_0_3_0",
+            "grid_0_4_0",
+            "grid_0_5_0",
+            "grid_1_0_0",
+            "grid_1_1_0",
+            "grid_1_2_0",
+            "grid_1_3_0",
+            "grid_1_4_0",
+            "grid_1_5_0",
+            "grid_2_0_0",
+            "grid_2_1_0",
+            "grid_2_2_0",
+            "grid_2_3_0",
+            "grid_2_4_0",
+            "grid_2_5_0",
+            "grid_3_0_0",
+            "grid_3_1_0",
+            "grid_3_2_0",
+            "grid_3_3_0",
+            "grid_3_4_0",
+            "grid_3_5_0",
+            "grid_4_0_0",
+            "grid_4_1_0",
+            "grid_4_2_0",
+            "grid_4_3_0",
+            "grid_4_4_0",
+            "grid_4_5_0"
+          ]
+        }
+      },
+      "paths": [
+        "QCore(Alpha).py",
+        "QCore.py",
+        "qcore_alpha.py"
+      ]
+    }
+  },
+  "descriptor_observations": {
+    "degenerate_physical_stats_failure": "ZeroDivisionError: division by zero",
+    "grid_csv_rows": {
+      "expanded": [
+        {
+          "atoms": 2,
+          "bfactor_mean": 20.0,
+          "density_atoms_per_A3": 2.0,
+          "i": 0,
+          "j": 0,
+          "k": 0,
+          "volume_A3": 1.0,
+          "xmax": 1.0,
+          "xmin": 0.0,
+          "ymax": 1.0,
+          "ymin": 0.0,
+          "zmax": 1.0,
+          "zmin": 0.0
+        },
+        {
+          "atoms": 2,
+          "bfactor_mean": 20.0,
+          "density_atoms_per_A3": 2.0,
+          "i": 1,
+          "j": 0,
+          "k": 0,
+          "volume_A3": 1.0,
+          "xmax": 2.0,
+          "xmin": 1.0,
+          "ymax": 1.0,
+          "ymin": 0.0,
+          "zmax": 1.0,
+          "zmin": 0.0
+        }
+      ],
+      "geometric": [
+        {
+          "atoms": 1,
+          "bfactor_mean": 10.0,
+          "density_atoms_per_A3": 1.0,
+          "i": 0,
+          "j": 0,
+          "k": 0,
+          "volume_A3": 1.0,
+          "xmax": 1.0,
+          "xmin": 0.0,
+          "ymax": 1.0,
+          "ymin": 0.0,
+          "zmax": 1.0,
+          "zmin": 0.0
+        },
+        {
+          "atoms": 1,
+          "bfactor_mean": 30.0,
+          "density_atoms_per_A3": 1.0,
+          "i": 1,
+          "j": 0,
+          "k": 0,
+          "volume_A3": 1.0,
+          "xmax": 2.0,
+          "xmin": 1.0,
+          "ymax": 1.0,
+          "ymin": 0.0,
+          "zmax": 1.0,
+          "zmin": 0.0
+        }
+      ]
+    },
+    "union_sample_atom": [
+      0.375,
+      0.375,
+      0.375
+    ],
+    "union_sample_bounds": {
+      "x": [
+        0.0,
+        0.75
+      ],
+      "y": [
+        0.0,
+        0.75
+      ],
+      "z": [
+        0.0,
+        0.75
+      ]
+    },
+    "union_sample_physical_stats": {
+      "vdw_mode": "union",
+      "vdw_occupancy_fraction": 2.3703703703703702,
+      "vdw_volume_A3": 1.0,
+      "vdw_voxels": 8.0
+    },
+    "union_sample_voxel_width": 0.5
+  },
+  "revision_count": 15,
+  "revisions": [
+    {
+      "revision": "3f54391daa59d2a6173150a5780585a40856c17f",
+      "sources": {
+        "qcore.py": "4467f8dc3c5c39e69f57f049ae7a5f45b1cab513",
+        "qcore_alpha.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951",
+        "qcore_studio.py": "1b9b41ac6c3dc0e5c343600810d94a87840f4aba"
+      }
+    },
+    {
+      "revision": "811f9c154dab9ca51c89d2ea935114a3eb416f06",
+      "sources": {
+        "qcore.py": "4467f8dc3c5c39e69f57f049ae7a5f45b1cab513",
+        "qcore_alpha.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951",
+        "qcore_studio.py": "1b9b41ac6c3dc0e5c343600810d94a87840f4aba"
+      }
+    },
+    {
+      "revision": "1f4d5c3ad06a56982fee116bbf94dd3d549db3a1",
+      "sources": {
+        "qcore.py": "4467f8dc3c5c39e69f57f049ae7a5f45b1cab513",
+        "qcore_alpha.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951",
+        "qcore_studio.py": "1b9b41ac6c3dc0e5c343600810d94a87840f4aba"
+      }
+    },
+    {
+      "revision": "7d34cdd0ce7d74a2d03a3db9dda914fed9153fb0",
+      "sources": {
+        "qcore.py": "4467f8dc3c5c39e69f57f049ae7a5f45b1cab513",
+        "qcore_alpha.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951",
+        "qcore_studio.py": "1b9b41ac6c3dc0e5c343600810d94a87840f4aba"
+      }
+    },
+    {
+      "revision": "7c47fb5e7c65c28cf487f0543c9da9f8937d9346",
+      "sources": {
+        "qcore.py": "4467f8dc3c5c39e69f57f049ae7a5f45b1cab513",
+        "qcore_alpha.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951",
+        "qcore_gui_pyside.py": "1b9b41ac6c3dc0e5c343600810d94a87840f4aba"
+      }
+    },
+    {
+      "revision": "90b07dd9ac75e86ced7c49d55f4d9f534d77b0a8",
+      "sources": {
+        "qcore.py": "4467f8dc3c5c39e69f57f049ae7a5f45b1cab513",
+        "qcore_alpha.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951",
+        "qcore_gui_pyside.py": "1b9b41ac6c3dc0e5c343600810d94a87840f4aba"
+      }
+    },
+    {
+      "revision": "631ea7465db2f1a6975ae0f827f5bf956843dc65",
+      "sources": {
+        "Q-Corev0.1.0.py": "4467f8dc3c5c39e69f57f049ae7a5f45b1cab513",
+        "qcore_alpha.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951",
+        "qcore_gui_pyside.py": "1b9b41ac6c3dc0e5c343600810d94a87840f4aba"
+      }
+    },
+    {
+      "revision": "07f762e562e6719b691f16c06cf180eb43891f3d",
+      "sources": {
+        "Q-Corev0.1.0.py": "4467f8dc3c5c39e69f57f049ae7a5f45b1cab513",
+        "qcore_alpha.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951"
+      }
+    },
+    {
+      "revision": "f500bbbd84dfa3e909295347bb2b7142e06dc617",
+      "sources": {
+        "Q-Corev0.1.0.py": "4467f8dc3c5c39e69f57f049ae7a5f45b1cab513",
+        "QCore(Alpha).py": "affd223d016ea9f0ae5ad5d60368b045b0c76951"
+      }
+    },
+    {
+      "revision": "a28f13b69b1a9682fa0ead3119d681e3a6ceb44a",
+      "sources": {
+        "QCore(Alpha).py": "affd223d016ea9f0ae5ad5d60368b045b0c76951"
+      }
+    },
+    {
+      "revision": "4d7abb884303ae2560517b3cd6eed153893636f3",
+      "sources": {
+        "QCore.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951"
+      }
+    },
+    {
+      "revision": "851d874a9fd86b1040e329eba8b37166d3d0067f",
+      "sources": {
+        "QCore.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951"
+      }
+    },
+    {
+      "revision": "6b73829636fc09a8573a64928e89108ebeef5608",
+      "sources": {
+        "QCore.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951"
+      }
+    },
+    {
+      "revision": "70bc1c82a6c061857110e821cc09ccd17906ff6f",
+      "sources": {
+        "QCore.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951"
+      }
+    },
+    {
+      "revision": "a2b6510411aaea02c4cad9d08f211aeeb6136c4e",
+      "sources": {
+        "QCore.py": "affd223d016ea9f0ae5ad5d60368b045b0c76951"
+      }
+    }
+  ],
+  "rounding_observations": {
+    "alpha_maximum": {
+      "alpha_owners": [],
+      "bounds": [
+        -0.7,
+        1.0
+      ],
+      "last_upper_edge": 0.9999999999999998,
+      "n": 5,
+      "primary_owners": [
+        4
+      ],
+      "x": 1.0
+    },
+    "edge_arithmetic_disagreement": {
+      "bounds": [
+        -0.7,
+        0.8
+      ],
+      "first_internal_edge": 0.050000000000000044,
+      "float_arithmetic_index": 1,
+      "n": 2,
+      "probe": 0.05000000000000004,
+      "rational_index_of_binary_inputs": 0,
+      "rounded_edges_index": 0
+    },
+    "edge_rounding": {
+      "bounds": [
+        -0.7,
+        0.8
+      ],
+      "first_internal_edge": -0.39999999999999997,
+      "float_arithmetic_index": 1,
+      "n": 5,
+      "probe": -0.39999999999999997,
+      "rational_index_of_binary_inputs": 0,
+      "rounded_edges_index": 1
+    },
+    "tolerance_scaling": {
+      "bounds": [
+        0.0,
+        2.0
+      ],
+      "n": 2,
+      "primary_original_owners": [
+        1
+      ],
+      "primary_scaled_owners": [
+        0
+      ],
+      "probe": 0.9999999999999999,
+      "scale": 4294967296.0
+    },
+    "tolerance_small_width": {
+      "bounds": [
+        0.0,
+        2e-10
+      ],
+      "n": 2,
+      "primary_owners": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "probes": [
+        0.0,
+        1e-10,
+        2e-10
+      ]
+    },
+    "tolerance_translation": {
+      "bounds": [
+        0.0,
+        2.0
+      ],
+      "exact_translation_preserved": true,
+      "n": 2,
+      "offset_from_internal_edge": -1.0477378964424133e-09,
+      "primary_original_owners": [
+        0
+      ],
+      "primary_translated_owners": [
+        1
+      ],
+      "probe": 0.9999999989522621,
+      "translation": 524288.0
+    }
+  }
+}

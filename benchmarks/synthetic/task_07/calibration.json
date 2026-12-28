@@ -1,0 +1,12 @@
+{
+  "acquisition_id": "synthetic-07",
+  "frame_id": "synthetic-plane",
+  "stage": "synthetic",
+  "history": [],
+  "observable": "illustrative current",
+  "unit": "pA",
+  "origin_xy": [10, -5],
+  "column_step_xy": [2, 1],
+  "row_step_xy": [1, -3],
+  "spatial_unit": "nm"
+}

@@ -1,0 +1,96 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Q-CoRe | Paired preview</title>
+<style>
+body{background:#eef4f6;color:#153749;font:16px system-ui;margin:4% auto;width:92%;max-width:1080px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+b{color:#006e65;letter-spacing:2px}h1{font-size:clamp(22px,4vw,36px);margin:10px 0}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:18px;margin:20px 0}
+article{padding:18px;background:white;border-radius:14px;min-width:0}h2{font-size:18px;margin:0}
+p{font-size:14px;overflow-wrap:anywhere}section{position:relative;background:#102335;aspect-ratio:1;display:grid;place-items:center;border-radius:8px}
+canvas{display:block;max-width:100%;touch-action:none;cursor:crosshair}button{border:0;padding:12px 16px;color:white;background:#006e65;border-radius:8px;font-weight:600}button:disabled{opacity:.45}
+input{width:60%;vertical-align:middle}small{color:#466170}
+</style>
+<header><b>Q-CoRe</b><small>LOCAL REVIEW · UNREGISTERED</small></header>
+<h1>Scan and structure</h1>Independent views · No shared scale or inferred orientation
+<main><article><h2>01 &nbsp; Scan</h2><p id="desc"></p>
+<section><canvas id="scan"></canvas></section><p>Drag across pixels to select a rectangle.</p>
+<small id="region">No region selected</small></article>
+<article><h2>02 &nbsp; Atomic projection</h2><p id="meta"></p>
+<section><canvas id="mol" width="850" height="850" style="width:100%"></canvas></section>
+<p>View angle <input aria-label="View angle" id="angle" type="range" min="-180" max="180" value="0"> <span id="deg"></span></p>
+<small>Rotation about Y · Cu in orange · All selected sites</small></article></main>
+<footer><small>Selection uses stored pixels. No kinetic rates computed.</small>
+<div><button id="reset">Reset</button> <button id="save" disabled>Save region JSON</button></div></footer>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id), s=$('scan'), ctx=s.getContext('2d'), img=new Image(), info=data.pair.structure
+$('desc').textContent=data.label
+$('meta').textContent=info.file+' · '+info.atoms+' sites · '+(info.deposited_model?'model '+info.deposited_model:'units unconfirmed')
+let start=null,record=null
+function point(e){
+ const r=s.getBoundingClientRect()
+ const index=(x,n)=>Math.max(0,Math.min(n-1,Math.floor(x*n)))
+ return [index((e.clientY-r.top)/r.height,s.height),index((e.clientX-r.left)/r.width,s.width)]
+}
+function mark(p,q){
+ const a=Math.min(p[0],q[0]),b=Math.max(p[0],q[0])+1,c=Math.min(p[1],q[1]),d=Math.max(p[1],q[1])+1
+ let count=0
+ if(data.valid) for(let i=a;i<b;i++)for(let j=c;j<d;j++)count+=data.valid[i*s.width+j]
+ ctx.clearRect(0,0,s.width,s.height);ctx.drawImage(img,0,0)
+ ctx.fillStyle='#56edda55';ctx.fillRect(c,a,d-c,b-a)
+ ctx.strokeStyle='#7effe3';ctx.lineWidth=Math.min((d-c)/3,(b-a)/3,s.width/160)
+ ctx.strokeRect(c,a,d-c,b-a)
+ record={pair:data.pair,rc_stop_exclusive:[a,b,c,d],valid_count:data.valid?count:null,view_y_deg:+$('angle').value}
+ $('region').textContent='Rows ['+a+', '+b+') · Columns ['+c+', '+d+') · '+(data.valid?count+' valid':(b-a)*(d-c)+' pixels')
+ $('save').disabled=!!data.valid&&!count
+}
+img.onload=()=>{
+ s.width=img.width;s.height=img.height;s.style.width=Math.min(100,100*img.width/img.height)+"%"
+ ctx.drawImage(img,0,0)
+ let owner=null
+ function discard(){
+   owner=null;start=null;record=null
+   ctx.clearRect(0,0,s.width,s.height);ctx.drawImage(img,0,0)
+   $('region').textContent='No region selected';$('save').disabled=true
+ }
+ s.onpointerdown=e=>{
+   if(owner!==null||!e.isPrimary||e.button!==0){discard();return}
+   owner=e.pointerId;s.setPointerCapture(owner);start=point(e)
+   mark(start,start);$('save').disabled=true
+ }
+ s.onpointermove=e=>{
+   if(owner===e.pointerId){mark(start,point(e));$('save').disabled=true}
+ }
+ s.onpointerup=e=>{
+   if(owner===e.pointerId){mark(start,point(e));owner=null;start=null}
+ }
+ s.onpointercancel=s.onlostpointercapture=e=>{if(owner===e.pointerId)discard()}
+ $('reset').onclick=()=>{discard();$('angle').value=0;draw()}
+}
+img.src='data:image/png;base64,'+data.png
+function draw(){
+ const theta=+$('angle').value*Math.PI/180, C=Math.cos(theta),S=Math.sin(theta)
+ $('deg').textContent=$('angle').value+'°'
+ const g=$('mol').getContext('2d'), n=data.atoms.length
+ const center=[0,1,2].map(i=>data.atoms.reduce((t,v)=>t+v[i]/n,0))
+ let radius=0
+ const points=data.atoms.map(([x,y,z,e])=>{
+ x-=center[0];y-=center[1];z-=center[2];radius=Math.max(radius,Math.hypot(x,y,z))
+ return [C*x+S*z,y,C*z-S*x,e]
+ }).sort((a,b)=>a[2]-b[2])
+ const k=390/(radius||1)
+ g.clearRect(0,0,850,850)
+ for(const [x,y,z,e] of points){
+ g.fillStyle=e==='CU'?'#ff963f':e==='O'?'#f1bec5':e==='N'?'#74adeb':'#88d5d0'
+ g.globalAlpha=.68+.31*z/(radius||1)
+ g.beginPath();g.arc(425+k*x,425-k*y,(e==='CU'?1.6:1)*Math.max(3,Math.min(19,k)),0,2*Math.PI);g.fill()
+ }
+}
+$('angle').oninput=draw;draw()
+$('save').onclick=()=>{
+ record.view_y_deg=+$('angle').value
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(record)],{type:'application/json'}))
+ a.download='qcore-region.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+</script>
