@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite Q-CoRe with Daniel Castilho de Oliveira Neto as first author and Filipe Camargo Dalmatti Alves Lima as advisor."
+title: "Q-CoRe: Quantum Coherence in Redox Enzymes"
+type: software
+authors:
+  - given-names: "Daniel"
+    family-names: "Castilho de Oliveira Neto"
+  - given-names: "Filipe"
+    family-names: "Camargo Dalmatti Alves Lima"
+repository-code: "https://github.com/sircastilho/qcore"
+license: MIT

@@ -8,6 +8,7 @@ import logging
 import typing as t
 import threading
 import time
+from qcore_credits import credits
 from qcore_io import (VIEWER_OBJECT, b_statistics, export_cif, export_grid_memberships, export_pdb, identity_json,
                       load_pymol_model, viewer_selection, write_identity_sidecar)
 
@@ -258,10 +259,7 @@ TEXTS: dict[str, dict[str, str]] = {
     'export_filter_applied': {'pt': "Filtros aplicados. Átomos restantes: ", 'en': "Filters applied. Remaining atoms: "},
     'results_exported_to_file': {'pt': "Resultados exportados para {filename}.", 'en': "Results exported to {filename}."},
     'about_project': {'pt': "Sobre o Projeto", 'en': "About the Project"},
-    'project_info': {
-        'pt': f"{APP_FULL_NAME} — Projeto elaborado pelo professor orientador: Filipe Dalmatti (Lattes: http://lattes.cnpq.br/9691181918031689)\nDiscente: Daniel Castilho (Lattes: http://lattes.cnpq.br/9890731963550827)",
-        'en': f"{APP_FULL_NAME} — Project developed by advisor Filipe Dalmatti (Lattes: http://lattes.cnpq.br/9691181918031689)\nStudent: Daniel Castilho (Lattes: http://lattes.cnpq.br/9890731963550827)",
-    },
+    'project_info': credits(APP_FULL_NAME),
     'pymol_opened': {'pt': "PyMOL aberto com o código PDB", 'en': "PyMOL opened with PDB code"},
     'enter_search_field': {'pt': "Digite o campo para buscar (id, nome, residuo, cadeia, sequencia, x, y, z, tipo_atomo) ou 'voltar' para o menu principal: ", 'en': "Enter the field to search (id, name, residue, chain, sequence, x, y, z, atom_type) or 'back' to the main menu: "},
     'enter_value_for': {'pt': "Digite o valor para {criterio}: ", 'en': "Enter the value for {criterio}: "},

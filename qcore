@@ -1,0 +1,24 @@
+#!/bin/sh
+# Local Q-CoRe entry point. Keep the caller's working directory for relative inputs.
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+case "${1:-}" in
+    -h|--help)
+        printf '%s\n' './qcore [primary|studio]' './qcore orient --help' './qcore channels --help' './qcore demo [new-directory]'
+        exit 0;;
+    ''|primary) app=qcore.py;;
+    studio) app=qcore_studio.py;;
+    orient|channels|demo) app=qcore_workflow.py;;
+    *) echo "Unknown command. Run ./qcore --help" >&2; exit 2;;
+esac
+if [ "$app" != qcore_workflow.py ] && [ "$#" -gt 0 ]; then
+    shift
+    if [ "$#" -gt 0 ]; then echo "Unexpected arguments. Run ./qcore --help" >&2; exit 2; fi
+fi
+for py in "${QCORE_PYTHON:-}" "$root/.venv/bin/python" "$HOME/.local/share/qcore/venv/bin/python" "$(command -v python3 || :)"; do
+    if [ -x "$py" ] && "$py" -c 'import Bio,numpy,scipy,pandas,requests,PIL' 2>/dev/null; then
+        exec "$py" "$root/$app" "$@"
+    fi
+done
+echo "Missing Python dependencies. See README.md, or set QCORE_PYTHON to the Python executable in your Q-CoRe environment." >&2
+exit 1

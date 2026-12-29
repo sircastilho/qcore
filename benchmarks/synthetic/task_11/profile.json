@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "acquisition_id": "synthetic-6iqz-11",
+    "stage": "synthetic",
+    "history": [],
+    "spatial_unit": "nm",
+    "unit": "binary",
+    "observable": "constructed convex silhouette",
+    "origin_xy": [
+      -5,
+      5
+    ],
+    "column_step_xy": [
+      0.1,
+      0
+    ],
+    "row_step_xy": [
+      0,
+      -0.1
+    ]
+  }
+}

@@ -1,6 +1,17 @@
 # Q-CoRe
 
-Q-CoRe (Quantum Coherence in Redox Enzymes) is a Python terminal application for exploring macromolecular structures and spatially resolved structural descriptors. It is maintained under the scientific direction of Prof. Dr. Filipe Camargo Dalmatti Alves Lima at KonoLab (Knowledge-Oriented Numerical Observation Laboratory). The original README credits Filipe Dalmatti as advisor and Daniel Castilho as student.
+Q-CoRe (Quantum Coherence in Redox Enzymes) is a Python terminal application for exploring macromolecular structures and spatially resolved structural descriptors.
+
+**First author:** Daniel Castilho de Oliveira Neto<br>
+**Advisor and scientific lead:** Filipe Camargo Dalmatti Alves Lima
+
+KonoLab — Knowledge-Oriented Numerical Observation Laboratory. See [project credits](AUTHORS.md) and [software citation](CITATION.cff).
+
+## Orientation and contact audit
+
+[Orientation](reports/task_11.pdf) · [Structural routes](reports/task_12.pdf) · [Joint audit](reports/task_11B.pdf) · [Visibility and contact evidence](reports/task_11C.pdf)
+
+The four reports use synthetic tests and public structural coordinates. Test totals in the reports describe the original development environment. This repository excludes restricted research workflows and their inputs.
 
 ## Current capabilities
 
@@ -149,3 +160,29 @@ For the local manuscript review workflow see reports/TASK_09.md. Private documen
 ## TASK 10 — Software methods article
 
 See reports/task_10.pdf for the English software methods article with public and synthetic demonstrations.
+
+## Candidate orientation and residue routes
+
+On Linux run `./qcore` for Primary, `./qcore studio` for Studio, or `./qcore demo` for the complete synthetic demonstration in a new output folder. The demo writes summary.txt, poses.json and graph.json. The launcher probes QCORE_PYTHON, .venv, the local Q-CoRe environment and python3. Run `./qcore orient --help` and `./qcore channels --help` for custom inputs.
+
+Two local commands connect calibrated maps to candidate structural routes. Run from the root with new output filenames. This example uses a synthetic silhouette of a public structure.
+
+```sh
+p=benchmarks/structures/6IQZ/6IQZ.pdb
+d=benchmarks/synthetic/task_11
+python qcore_workflow.py orient "$p" poses.json --scope protein-metals \
+  --image "$d/footprint.csv" --profile "$d/profile.json" --threshold 0.5 \
+  --surface "$d/surface.json" --samples 128 --seed 11 --tolerance 0.10
+python qcore_workflow.py channels "$p" graph.json --scope protein-metals \
+  --alignment poses.json --disk 0 0 0.35 --target-row 9342 -k 5
+```
+
+Use PDB or mmCIF, one model, CSV or NPZ, and a load_map profile in nm or angstrom. Use --roi with a saved paired preview rectangle. The foreground is the valid region at or above threshold. The disk is in physical x, y and radius in nm. Include --refine for multiscale angular search. The centroid still moves on the pixel lattice. Use --broadening for effective dilation in nm. This is a convex silhouette model, without a physical tip response. Omit --surface for geometry alone. Supplied preference weights act only on retained candidates and use the binary-128-v1 labels described in reports/TASK_11.md.
+
+Run channels without endpoints to inspect nodes and source rows. Alternatively specify --source-row and --target-row for direct graph searches. These are source record rows, not atom serials. Both stages must use the same structure, model and scope. Default all includes waters and other components. The protein-metals filter retains standard amino acids and metal ions. The graph option --dry removes water vertices. Contact cutoff defaults to 4 Å. The disk proxy uses the highest standard amino acid site in positive z, ignores shielding by other components and leaves empty disks unassigned. Choose distinct endpoints. Coincident endpoints are flagged as already_at_target for that pose.
+
+Use minimum for counts across every shortest path, paths for up to k examples, recurrence for internal occurrences in that subset and sensitivity for hop count after deleting one internal vertex. No electronic weighting, rate prediction or experimental channel claim follows from this graph.
+
+## TASK 11C — Visibility and contact evidence
+
+Use ./qcore channels molecule.pdb new.json --contacts for supplemental atom-level evidence. Orientation JSON now includes visibility and spread relative to the geometric winner. Warnings identify possible clipping at foreground boundaries. Missing warnings do not prove a complete field. Preserve annotations alongside the original graph and records.
