@@ -1,0 +1,3 @@
+# Target-set stability
+
+Run `python -m benchmarks.stability14` then `python -m pytest -q tests/test_stability14.py`. Run `python -m benchmarks.report14` with Typst bindings to build the PDF. The fixed inputs, their order and hashes are specified in benchmarks/stability14.py and stability14_inputs.json. The position mask is shared across reported comparisons. The common masses are 0.91880, 0.74971 and 0.58424 on 3,638 complete positions. Whole nearest sets are preserved. No stability threshold or path probability is estimated. See task_14.pdf for the independent pose control, initial archive failure and clean checkout results.

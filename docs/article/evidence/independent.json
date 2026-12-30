@@ -1,0 +1,78 @@
+{
+  "flat": {
+    "centers": 3871,
+    "max_errors": {
+      "mass": 3.3306690738754696e-16,
+      "conditional_hops": 4.440892098500626e-15,
+      "unreachable": 0.0
+    },
+    "max_excess": 1.1102230246251565e-16,
+    "strict_contractions": [
+      3094,
+      0,
+      0
+    ],
+    "mean_residue_tv": [
+      0.4995085710667564,
+      0.0,
+      1.3174649630485959e-17
+    ]
+  },
+  "sphere": {
+    "centers": 3871,
+    "max_errors": {
+      "mass": 3.3306690738754696e-16,
+      "conditional_hops": 4.440892098500626e-15,
+      "unreachable": 0.0
+    },
+    "max_excess": 1.1102230246251565e-16,
+    "strict_contractions": [
+      3111,
+      3196,
+      3053
+    ],
+    "mean_residue_tv": [
+      0.46841126224331264,
+      0.03096587424271119,
+      0.02035625134548064
+    ]
+  },
+  "cone": {
+    "centers": 3871,
+    "max_errors": {
+      "mass": 2.220446049250313e-16,
+      "conditional_hops": 4.440892098500626e-15,
+      "unreachable": 0.0
+    },
+    "max_excess": 1.1102230246251565e-16,
+    "strict_contractions": [
+      3132,
+      3132,
+      3062
+    ],
+    "mean_residue_tv": [
+      0.44458247435628767,
+      0.10277506067197346,
+      0.01747656164319019
+    ]
+  },
+  "rounded": {
+    "centers": 3871,
+    "max_errors": {
+      "mass": 3.3306690738754696e-16,
+      "conditional_hops": 5.329070518200751e-15,
+      "unreachable": 0.0
+    },
+    "max_excess": 1.1102230246251565e-16,
+    "strict_contractions": [
+      3111,
+      3201,
+      3057
+    ],
+    "mean_residue_tv": [
+      0.470638725700961,
+      0.03378682406957366,
+      0.01554671730528335
+    ]
+  }
+}

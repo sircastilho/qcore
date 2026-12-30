@@ -87,9 +87,38 @@ def orient(args, atoms, info):
         config = json.loads(args.surface.read_text())
         controls = dict(surface=Surface(**config["surface"]), weights=config["weights"],
                         **preference_inputs(atoms))
-    result = search(source, coordinates(atoms), threshold=args.threshold, roi=roi,
-                    refine=args.refine, samples=args.samples, seed=args.seed, tolerance=args.tolerance,
-                    broadening_nm=args.broadening, **controls)
+    if args.partial:
+        from qcore_landmarks import search_partial
+        from qcore_orientation import threshold_mask
+        from scipy.spatial.transform import Rotation
+        if controls or args.refine or args.broadening != 0 or args.samples < 1:
+            raise ValueError("Partial search uses a fixed positive rotation bank without surface, refinement or dilation")
+        cfg = json.loads(args.partial.read_text())
+        if not isinstance(cfg, dict) or set(cfg) - {"min_coverage","landmarks"}:
+            raise ValueError("Expected min_coverage and optional landmarks")
+        anchors, rms = None, None
+        if "landmarks" in cfg:
+            record = cfg["landmarks"]
+            if record["structure_sha256"] != info["sha256"] or record["map_sha256"] != source.sha256:
+                raise ValueError("Landmarks refer to different input files")
+            rows = record["source_rows"]
+            if not isinstance(rows,list) or any(type(i) is not int for i in rows):
+                raise ValueError("Expected integer source rows")
+            anchors = dict(indices=[info["rows"].index(i) for i in rows],
+                           xy_nm=record["xy_nm"], provenance=record["provenance"])
+            rms = record["rms_nm"]
+        bank = np.eye(3)[None]
+        if args.samples > 1:
+            bank = np.concatenate([bank, Rotation.random(args.samples-1, random_state=args.seed).as_matrix()])
+        observed = np.ones_like(source.valid) if roi is None else roi
+        result = search_partial(source, coordinates(atoms), target=threshold_mask(source.values,args.threshold),
+                                roi=observed, rotations=bank, min_coverage=cfg["min_coverage"],
+                                tolerance=args.tolerance, anchors=anchors, rms_nm=rms)
+        result.update(partial_config=cfg, seed=args.seed)
+    else:
+        result = search(source, coordinates(atoms), threshold=args.threshold, roi=roi,
+                        refine=args.refine, samples=args.samples, seed=args.seed, tolerance=args.tolerance,
+                        broadening_nm=args.broadening, **controls)
     result.update(structure=info, map_metadata=source.metadata, threshold=args.threshold,
                   region=None if roi is None else np.argwhere(roi).tolist(),
                   preference_config=config if controls else None,
@@ -159,7 +188,7 @@ def run(args):
         from qcore_contacts import annotate
         result["contact_evidence"] = annotate(graph, atoms)
     if args.source_row is None and args.alignment is None:
-        if args.target_row is not None or args.disk is not None:
+        if args.target_row is not None or args.disk is not None or args.continuity:
             raise ValueError("A source or alignment is required")
         return result
     def node(row):
@@ -184,6 +213,19 @@ def run(args):
         raise ValueError("A disk requires --alignment")
     else:
         result["routes"] = routes(graph, node(args.source_row), target, k=args.k)
+    if args.continuity:
+        from qcore_continuity import trace_route
+        groups = {}
+        if args.alignment:
+            for item in result["trace"]["poses"]:
+                if item["status"] == "connected":
+                    groups[item["source_row"]] = result["trace"]["routes_by_source"][item["source"]]
+        else:
+            groups[args.source_row] = result["routes"]
+        end = info["rows"].index(args.target_row)
+        result["continuity_by_start_row"] = {
+            row:[trace_route(graph,atoms,path,start_index=info["rows"].index(row),end_index=end)
+                 for path in paths["paths"]] for row,paths in groups.items()}
     return result
 
 
@@ -241,9 +283,11 @@ def main(argv=None):
             p.add_argument("--seed", type=int, default=11)
             p.add_argument("--tolerance", type=float, default=.05)
             p.add_argument("--broadening", type=float, default=0, help="Effective dilation in nm")
+            p.add_argument("--partial", type=Path, help="Observed-area comparison and optional landmark constraints (JSON)")
             p.add_argument("--roi", type=Path, help="Paired preview JSON")
             p.add_argument("--surface", type=Path, help="Surface parameters and three weights in JSON")
         else:
+            p.add_argument("--continuity", action="store_true", help="Trace internal atom paths for each returned route")
             p.add_argument("--contacts", action="store_true", help="Add contact geometry without changing route costs")
             p.add_argument("--cutoff", type=float, default=4, help="Contact distance in angstrom")
             p.add_argument("--dry", action="store_true", help="Exclude water nodes")

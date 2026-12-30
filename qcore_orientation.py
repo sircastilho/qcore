@@ -107,6 +107,24 @@ def _visibility(active, roi, valid, target):
                 positive_outside_region=int((target & valid & ~roi).sum()))
 
 
+def threshold_mask(values, threshold):
+    shape = values.shape
+    threshold = _number(threshold)
+    # NumPy can narrow a Python scalar to the channel dtype. Keep
+    # binary64 threshold semantics without rounding wide integer samples.
+    if values.dtype.kind in "iu":
+        bounds = np.iinfo(values.dtype)
+        if threshold > int(bounds.max):
+            target = np.zeros(shape, bool)
+        elif threshold <= int(bounds.min):
+            target = np.ones(shape, bool)
+        else:
+            target = values >= int(np.ceil(threshold))
+    else:
+        target = values >= np.float64(threshold)
+    return target
+
+
 def search(source, xyz_nm, *, target=None, threshold=None, roi=None, rotations=None,
            samples=128, seed=11, tolerance=.05, broadening_nm=0., surface=None,
            areas=None, hydrophobic=None, charges=None, weights=(1., 1., 1.), refine=False):
@@ -136,20 +154,7 @@ def search(source, xyz_nm, *, target=None, threshold=None, roi=None, rotations=N
     if (target is None) == (threshold is None):
         raise ValueError("Supply exactly one target mask or threshold")
     if target is None:
-        threshold = _number(threshold)
-        # NumPy can narrow a Python scalar to the channel dtype. Keep
-        # binary64 threshold semantics without rounding wide integer samples.
-        values = source.values
-        if values.dtype.kind in "iu":
-            bounds = np.iinfo(values.dtype)
-            if threshold > int(bounds.max):
-                target = np.zeros(shape, bool)
-            elif threshold <= int(bounds.min):
-                target = np.ones(shape, bool)
-            else:
-                target = values >= int(np.ceil(threshold))
-        else:
-            target = values >= np.float64(threshold)
+        target = threshold_mask(source.values, threshold)
     target = _mask(target, shape)
     active = target & source.valid & roi
     count = int(active.sum())

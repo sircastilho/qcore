@@ -7,6 +7,12 @@ Q-CoRe (Quantum Coherence in Redox Enzymes) is a Python terminal application for
 
 KonoLab — Knowledge-Oriented Numerical Observation Laboratory. See [project credits](AUTHORS.md) and [software citation](CITATION.cff).
 
+## Scientific article and project status
+
+[Read the English software article (PDF)](docs/article/Q-CoRe.pdf) · [Current results and remaining work](docs/PROJECT_REPORT.md) · [Printable project report](docs/PROJECT_REPORT.pdf)
+
+The article covers whole-residue selection, structural registration, alternative contact routes, target-set sensitivity, and conditional transport models. [Reproduce its tables and Python figures](docs/article/README.md). Examples use public coordinates and synthetic controls.
+
 ## Orientation and contact audit
 
 [Orientation](reports/task_11.pdf) · [Structural routes](reports/task_12.pdf) · [Joint audit](reports/task_11B.pdf) · [Visibility and contact evidence](reports/task_11C.pdf)
@@ -186,3 +192,107 @@ Use minimum for counts across every shortest path, paths for up to k examples, r
 ## TASK 11C — Visibility and contact evidence
 
 Use ./qcore channels molecule.pdb new.json --contacts for supplemental atom-level evidence. Orientation JSON now includes visibility and spread relative to the geometric winner. Warnings identify possible clipping at foreground boundaries. Missing warnings do not prove a complete field. Preserve annotations alongside the original graph and records.
+
+## Partial images and atomic continuity (11D)
+
+Use the following commands from the checkout with a calibrated map and a paired region from the preview. Omit the region for the entire valid field. The partial mode uses a fixed bank without surface scoring, broadening or refinement.
+
+```sh
+./qcore orient input.pdb poses.json --image map.csv --profile profile.json --threshold 0.5 --roi region.json --partial constraints.json --samples 1024 --seed 11 --scope protein-metals
+./qcore channels input.pdb routes.json --alignment poses.json --disk 0 0 0.35 --target-row 9342 --scope protein-metals --continuity -k 2
+```
+
+The example disk uses nm and row 9342 applies only to the benchmark 6IQZ PDB. Replace both for other data. Start with `{"min_coverage":0.5}` for the observed-area comparator. To constrain poses add a `landmarks` object with file digests `structure_sha256` and `map_sha256`, distinct selected `source_rows`, corresponding calibrated `xy_nm` pairs, positive `rms_nm` and a nonempty `provenance` string. Use separately supported correspondences. File checks cannot verify scientific independence. Compare against unconstrained poses. A valid search can return no eligible pose.
+
+Read `continuity_by_start_row` for fixed-terminal geometric lengths in Å. Missing internal connections remain unresolved. The optional Python iterator `qcore_conformations.single_alternates(structure)` yields the default and then one switch at a time. See `benchmarks/conformations12d.py` for the fixed-entry comparison.
+
+## TASK 11E — Contact and projection sensitivity
+
+Run python -m benchmarks.oracle11e, benchmarks.cutoff11e, benchmarks.badlabels11e and benchmarks.joint11e separately using the same python -m prefix in the research checkout. Results describe the selected public structure and synthetic projections. The number of shortest routes depends on the cutoff and projected entry.
+
+## TASK 11F — Structural alternatives
+
+The local research benchmarks include contact persistence, graph redundancy and rigid orientations. Run python -m benchmarks.persistence11f from the research checkout to map twelve fixed starts. Structural alternatives do not establish conductance.
+
+## TASK 11G — Four copper maps
+
+In the research checkout run python -m benchmarks.maps11g to generate synthetic four-copper maps. Run python -m benchmarks.pose11f before python -m benchmarks.factor11g for paired scenarios. Read maps.npz as ascending y, x, then Cu601 through Cu604. Minimum hops are structural descriptors only.
+
+## TASK 11H — Finite probe geometry
+
+Run python -m benchmarks.probe11h and then python -m benchmarks.visible11h from the research checkout for synthetic first-contact and projected area maps. Surface height, instrument resolution and electronic contrast are distinct. See reports/TASK_11H.md.
+
+## TASK 11I — Aperture and distance weighting
+
+Research benchmark 11I uses projected area weighted by vertical separation. After probe11h and visible11h run python -m benchmarks.weights11i. Read reports/TASK_11I.md for array axes. Values are synthetic geometric descriptors.
+
+## TASK 11J — Probe body and metric sensitivity
+
+Run benchmarks.compare11j as a Python module after benchmarks.probe11h. Projected-area fractions are structural scenarios. See reports/TASK_11J.md.
+
+For a fresh reproduction use the module order in benchmarks/replay12g.py. Run benchmarks.area11h before benchmarks.visible11h because the latter checks seven control areas against area.json. Existing result directories can mask this dependency.
+
+## TASK 12G — Target sets and reproducibility
+
+Use python -m benchmarks.targets12g after 11J and maps11g. Local research replay is python -m benchmarks.replay12g. It verifies a working-tree snapshot using the installed interpreter and a local manifest, not GitHub.
+
+## TASK 13 — Synthetic attenuation limits
+
+Research-only comparison: run python -m benchmarks.attenuation13, then python -m benchmarks.oracle13 and python -m benchmarks.identifiability13. See reports/TASK_13.md. These synthetic cases do not supply calibrated molecular parameters.
+
+## TASK 13B — Synthetic calibration and curvature
+
+See reports/TASK_13B.md for the synthetic calibration and noise controls. Axial step and lateral pixel pitch are distinct.
+
+## TASK 13C — Conditional coverage
+
+See reports/TASK_13C.md for synthetic interval coverage and calibration assumptions.
+
+## TASK 13D — Conditional rate crossings
+
+The 13D research benchmark separates changes in a synthetic signal and a transfer multiplier. See reports/TASK_13D.md for the independent and optional backend paths.
+
+## TASK 13E — Directional balance
+
+Run python -m benchmarks.oracle13e for independent synthetic equilibrium checks. The adapter comparison in benchmarks.balance13e requires the optional backend.
+
+## TASK 13F — Shared energy grids
+
+Run python -m benchmarks.grid13f with the optional backend to compare heterogeneous and isolated synthetic rate maps.
+
+## TASK 13G — Inversion ceiling
+
+Run python -m benchmarks.oracle13g for the synthetic peak inversion reference. Near the ceiling the optional backend can merge distinct roots.
+
+## TASK 13H — Unit scaling at the ceiling
+
+Run python -m benchmarks.support13h with the optional backend to audit synthetic conductance scaling and inversion support across S, uS and nS.
+
+## TASK 13I — Inverse sets
+
+Run python -m benchmarks.interval13i for synthetic normalized conductance bands and separate width ranges in eV.
+
+## TASK 13J — Conditional ordering
+
+Run python -m benchmarks.orders13j to compare conditional order across synthetic conductance bands with a common rate multiplier.
+
+## TASK 13K — Joint support
+
+Run python -m benchmarks.gain13k for synthetic joint calibration controls.
+
+## Paired review (Tasks 14–16)
+
+Run `python -m qcore_review` in a desktop session with Tk and Matplotlib. Choose **Load synthetic 6IQZ**, select a new folder name and click **Run analysis**. The probe disk stays in the map frame when switching poses. The target star is the projection of the selected source atom. Pose counts depend on sampling. A structural contact does not establish electron transfer.
+
+For command-line use, choose a new output folder for each analysis.
+
+```sh
+B=benchmarks/synthetic/task_11
+python -m qcore_pair benchmarks/structures/6IQZ/6IQZ.pdb \
+  "$B/footprint.csv" "$B/profile.json" trial15 --threshold .5 \
+  --disk 0 0 .35 --target-row 9342 --surface "$B/surface.json" --contacts
+```
+
+Replace all demonstration values for other data. Use PDB or mmCIF and a numeric CSV or NPZ with a JSON profile specifying the observable, units, processing history, and directed pixel-center origin and steps. The optional surface file scores alternatives separately. The model index starts at zero. Target rows refer to source records, not atom serials. The default selection contains standard amino acids and metal ions. Disk coordinates and radius use nm. Contact cutoffs use Å. An illustration alone cannot specify lateral calibration.
+
+Inspect `summary.json` for entries and statuses, `poses.json` for transformations and `graph.json` for structural paths. Keep all three local for sensitive inputs. Use `python -m benchmarks.stability14` for the separate fixed-grid 6IQZ comparison with pinned inputs. Reproducing historical regression tests requires a checkout containing the baseline Git objects.
