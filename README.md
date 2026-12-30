@@ -7,6 +7,12 @@ Q-CoRe (Quantum Coherence in Redox Enzymes) is a Python terminal application for
 
 KonoLab — Knowledge-Oriented Numerical Observation Laboratory. See [project credits](AUTHORS.md) and [software citation](CITATION.cff).
 
+## Scientific article and project status
+
+[Read the English software article (PDF)](docs/article/Q-CoRe.pdf) · [Current results and remaining work](docs/PROJECT_REPORT.md) · [Printable project report](docs/PROJECT_REPORT.pdf)
+
+The article covers whole-residue selection, structural registration, alternative contact routes, target-set sensitivity, and conditional transport models. [Reproduce its tables and Python figures](docs/article/README.md). Examples use public coordinates and synthetic controls.
+
 ## Orientation and contact audit
 
 [Orientation](reports/task_11.pdf) · [Structural routes](reports/task_12.pdf) · [Joint audit](reports/task_11B.pdf) · [Visibility and contact evidence](reports/task_11C.pdf)
