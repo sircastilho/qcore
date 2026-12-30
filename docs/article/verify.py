@@ -4,8 +4,7 @@ import json
 from tempfile import TemporaryDirectory
 import numpy as np
 from benchmarks.attenuation13 import compare
-from benchmarks.oracle13e import factors
-from benchmarks.oracle13h import allowed
+from docs.article.checks import check_balance, check_support
 from benchmarks.stability14 import run as structural
 from qcore_pair import run as paired
 
@@ -30,27 +29,17 @@ def verify():
     b = compare([(.5,1.)])
     np.testing.assert_allclose([b["exact_probability"],b["wkb_probability"]],
                                [.02354712,.00595713],rtol=0,atol=5e-9)
-    cases = json.loads((DATA/"balance.json").read_text())
-    assert len(cases)==42
-    hbar = 6.62607015e-34/(2*np.pi*1.602176634e-19)
-    for row in cases:
-        ref = factors(row["d_eV"],row["T_K"])
-        actual = np.asarray(row["rates_per_s"])*hbar/row["width_eV"]
-        np.testing.assert_allclose(actual,ref,rtol=1e-11,atol=0)
-    assert np.max(np.abs([r["relative_error"] for r in cases])) < 3.67e-15
-    support = json.loads((DATA/"support.json").read_text())
-    assert len(support)==612
-    for r in support:
-        assert allowed(float.fromhex(r["source_hex"]),r["unit"],r["detuning_eV"])==r["source"]
-        assert allowed(float.fromhex(r["si_hex"]),"S",r["detuning_eV"])==r["scaled"]
-    assert sum(x["source"]!=x["scaled"] for x in support)==2
-    assert sum(x["solver"] and not x["scaled"] for x in support)==160
+    check_balance(json.loads((DATA/"balance.json").read_text()))
+    check_support(json.loads((DATA/"support.json").read_text()))
     base = Path("benchmarks/synthetic/task_11")
     with TemporaryDirectory() as tmp:
         out = Path(tmp)/"example"
         summary = paired("benchmarks/structures/6IQZ/6IQZ.pdb",base/"footprint.csv",
                          base/"profile.json",out,threshold=.5,disk=(0.,0.,.35),
                          target_row=9342,surface=base/"surface.json",contacts=True)
+        retained = json.loads((out/"poses.json").read_text())["poses"]
+        assert len({p["rotation_index"] for p in retained})==8
+        assert len({(p["rotation_index"],*p["center_rc"]) for p in retained})==54
         paths = json.loads((out/"graph.json").read_text())["trace"]["routes_by_source"]
         assert len(summary["poses"]) == summary["counts"]["connected"] == 54
         assert len(paths)==12

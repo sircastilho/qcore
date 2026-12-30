@@ -1,0 +1,34 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+.................................................................xx..... [ 41%]
+......................................EE................................ [ 51%]
+.................................xx..................................... [ 61%]
+.........x.............................................................. [ 72%]
+........................................................................ [ 82%]
+........................................................................ [ 92%]
+.................................................                        [100%]
+==================================== ERRORS ====================================
+_______________ ERROR at setup of test_coverage_and_pose_errors ________________
+tests/test_review19b.py:30: in archive
+    assert set(ledger) == set(summary["groups"]) == {
+E   AssertionError: assert {'A128', 'A12...128plus', ...} == {'A128', 'A12...128plus', ...}
+E
+E     Extra items in the right set:
+E     'C512plus'
+E     Use -v to get more diff
+__________________ ERROR at setup of test_independent_ranking __________________
+tests/test_review19b.py:30: in archive
+    assert set(ledger) == set(summary["groups"]) == {
+E   AssertionError: assert {'A128', 'A12...128plus', ...} == {'A128', 'A12...128plus', ...}
+E
+E     Extra items in the right set:
+E     'C512plus'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+XFAIL tests/test_peak13g.py::test_strict_support - QC-029 optional backend permits a roundoff band above the exact peak
+XFAIL tests/test_peak13g.py::test_distinct_widths - QC-029 optional backend merges distinct roots at rounded peak
+XFAIL tests/test_task01_baseline.py::test_alpha_internal_face_should_have_one_owner - Alpha includes both sides of an internal face
+XFAIL tests/test_task01_baseline.py::test_alpha_should_include_true_global_maximum - Alpha's computed maximum can round below the true bound
+XFAIL tests/test_task01_residues.py::test_alpha_should_preserve_insertion_codes - Alpha expansion key omits insertion code
+690 passed, 5 xfailed, 2 errors in 31.12s

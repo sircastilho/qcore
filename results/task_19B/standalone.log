@@ -1,0 +1,15 @@
+......................................sssss....sss...................... [ 10%]
+......ssss..............ss............s................................. [ 20%]
+......................ss........ssssss.................................. [ 30%]
+................................................................sss..... [ 41%]
+........................................................................ [ 51%]
+............ss.....sss...........xx..................................... [ 61%]
+.........x.............................................................. [ 72%]
+........................................................................ [ 82%]
+........................................................................ [ 92%]
+.................................................                        [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_task01_baseline.py::test_alpha_internal_face_should_have_one_owner - Alpha includes both sides of an internal face
+XFAIL tests/test_task01_baseline.py::test_alpha_should_include_true_global_maximum - Alpha's computed maximum can round below the true bound
+XFAIL tests/test_task01_residues.py::test_alpha_should_preserve_insertion_codes - Alpha expansion key omits insertion code
+663 passed, 31 skipped, 3 xfailed in 30.54s

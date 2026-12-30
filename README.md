@@ -296,3 +296,17 @@ python -m qcore_pair benchmarks/structures/6IQZ/6IQZ.pdb \
 Replace all demonstration values for other data. Use PDB or mmCIF and a numeric CSV or NPZ with a JSON profile specifying the observable, units, processing history, and directed pixel-center origin and steps. The optional surface file scores alternatives separately. The model index starts at zero. Target rows refer to source records, not atom serials. The default selection contains standard amino acids and metal ions. Disk coordinates and radius use nm. Contact cutoffs use Å. An illustration alone cannot specify lateral calibration.
 
 Inspect `summary.json` for entries and statuses, `poses.json` for transformations and `graph.json` for structural paths. Keep all three local for sensitive inputs. Use `python -m benchmarks.stability14` for the separate fixed-grid 6IQZ comparison with pinned inputs. Reproducing historical regression tests requires a checkout containing the baseline Git objects.
+
+## Internal scientific audit (Task 19)
+
+[Audit report](reports/task_19.pdf) · [Referee assessment](reports/reviewer_article19.md) · [Reproduction](docs/article/README.md)
+
+The original synthetic example yielded 54 rotation–translation pairs from eight rotations. In a separate three-target challenge with two nested banks, the maximum-overlap candidate missed the generating entry in all six searches. Alternatives included the generating residue in five. These are designed geometric controls with dependent samples. The results do not estimate experimental accuracy. The audit adds negative tests for stale numerical evidence and leaves the production geometry and kinetics unchanged.
+
+## Task 19B — Interface sensitivity
+
+See the [interface sensitivity study](reports/TASK_19B.md) for synthetic orientation and residue recovery controls. The ten fixed scores all missed the central entry in the six original searches. No production scoring change.
+
+### STM contrast research plan
+
+The [inverse optimization protocol](docs/STM_INVERSE_OPTIMIZATION.md) separates the 2XLL literature hypothesis from the synthetic 6IQZ audit. It specifies candidate electronic maps, radial and angular comparisons, held-out prediction and group attribution. Experimental interpretation remains pending.
